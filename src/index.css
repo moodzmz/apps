@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang&family=LXGW+WenKai+TC&family=UoqMunThenKhung&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 8%;
+    --foreground: 45 80% 85%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 45 80% 85%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 45 80% 85%;
+
+    --primary: 45 90% 55%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 70% 35%;
+    --secondary-foreground: 45 80% 90%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 45 20% 55%;
+
+    --accent: 0 75% 40%;
+    --accent-foreground: 45 80% 90%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 45 40% 25%;
+    --input: 45 40% 25%;
+    --ring: 45 90% 55%;
+
+    --radius: 0.25rem;
+
+    --imperial-gold: 45 90% 55%;
+    --imperial-red: 0 70% 35%;
+    --imperial-dark: 0 0% 8%;
+    --imperial-cream: 45 50% 90%;
+    --imperial-maroon: 0 50% 20%;
+    --silver: 0 0% 75%;
+
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Gowun Batang', serif;
+  }
+}
+
+@layer utilities {
+  .font-imperial {
+    font-family: 'LXGW WenKai TC', cursive;
+  }
+  .text-shadow-gold {
+    text-shadow: 0 0 20px hsl(45 90% 55% / 0.5), 0 0 40px hsl(45 90% 55% / 0.2);
+  }
+  .border-imperial {
+    border-image: linear-gradient(
+      to bottom,
+      hsl(45 90% 55% / 0.8),
+      hsl(45 90% 55% / 0.3),
+      hsl(45 90% 55% / 0.8)
+    ) 1;
+  }
+  .bg-imperial-pattern {
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(0 70% 35% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, hsl(45 90% 55% / 0.05) 0%, transparent 50%);
+  }
+}
