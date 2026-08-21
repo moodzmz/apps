@@ -1,4 +1,5 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { TRUE_ENDING_MUSIC_REQUEST_KEY } from "@/lib/sounds";
 import ConcubineVideoScreen from "@/screens/play/ConcubineVideoScreen";
 import type { Concubine } from "@/screens/play/concubines";
 import type { RouteResult } from "@/screens/route/concubine-routes";
@@ -21,6 +22,7 @@ const ArrivalScreen = () => {
 
   const finish = () => {
     if (result.type === "success") {
+      window.sessionStorage.setItem(TRUE_ENDING_MUSIC_REQUEST_KEY, "1");
       navigate("/success", { state: { name: result.name } });
       return;
     }

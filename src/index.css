@@ -43,6 +43,7 @@
     --lacquer-red: 5 55% 24%;
     --lacquer-red-deep: 3 58% 15%;
     --antique-gold: 43 58% 68%;
+    --font-hanzi: 'LXGW WenKai TC', 'Gowun Batang', serif;
   }
 }
 
@@ -71,7 +72,7 @@
 @layer components {
   .type-hanzi-hero,
   .type-hanzi-display {
-    font-family: 'Zhi Mang Xing', 'LXGW WenKai TC', 'Gowun Batang', serif;
+    font-family: var(--font-hanzi);
     font-weight: 400;
     line-height: 1.08;
   }
@@ -87,7 +88,7 @@
   }
 
   .type-hanzi-eyebrow {
-    font-family: 'LXGW WenKai TC', 'Gowun Batang', serif;
+    font-family: var(--font-hanzi);
     font-size: clamp(0.875rem, 1.5vw, 1rem);
     line-height: 1.4;
     letter-spacing: 0.24em;
@@ -217,7 +218,7 @@
 
   .cinematic-scene__chapter,
   .cinematic-scene__brand {
-    font-family: 'LXGW WenKai TC', 'Gowun Batang', serif;
+    font-family: var(--font-hanzi);
     line-height: 1.4;
     text-shadow: 0 2px 12px rgb(0 0 0 / 0.85);
   }
@@ -343,10 +344,10 @@
 
 @layer utilities {
   .font-title {
-    font-family: 'Zhi Mang Xing', 'LXGW WenKai TC', cursive;
+    font-family: var(--font-hanzi);
   }
   .font-imperial {
-    font-family: 'LXGW WenKai TC', cursive;
+    font-family: var(--font-hanzi);
   }
   .text-shadow-gold {
     text-shadow: 0 0 20px hsl(45 90% 55% / 0.5), 0 0 40px hsl(45 90% 55% / 0.2);

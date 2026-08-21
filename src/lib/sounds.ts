@@ -6,6 +6,8 @@ export const SOUNDS = {
   ending: "/sounds/game_ending.mp3",
 } as const;
 
+export const TRUE_ENDING_MUSIC_REQUEST_KEY = "true-ending-music-request";
+
 const audioCache: Record<string, HTMLAudioElement> = {};
 
 export const preloadSounds = (): Promise<void[]> => {
@@ -45,4 +47,12 @@ export const playSound = (src: string) => {
   } catch (e) {
     console.warn("Sound error:", e);
   }
+};
+
+export const stopSound = (src: string) => {
+  const audio = audioCache[src];
+  if (!audio) return;
+
+  audio.pause();
+  audio.currentTime = 0;
 };

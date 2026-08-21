@@ -5,26 +5,29 @@ interface GameOverViewProps {
   result: GameOverResult;
   selectedName: string;
   customDeath?: DeathInfo;
-  onRestart: () => void;
+  onReturnToIntro: () => void;
 }
 
 const GameOverView = ({
   result,
   selectedName,
   customDeath,
-  onRestart,
+  onReturnToIntro,
 }: GameOverViewProps) => {
   const isNotBad = Boolean(result.isNotBad);
-  const hasEndingImage = Boolean(result.image);
+  const hasEndingMedia = Boolean(result.image || result.video);
   const endingText = customDeath
     ? result.text
-    : [
-        `“${selectedName}”을 모셔왔으나……`,
-        isNotBad
-          ? "황제께서 원하신 후궁은 아니었습니다. 그러나…"
-          : "황제께서 원하신 후궁이 아니었습니다.",
-        result.text,
-      ].join("\n");
+    : isNotBad
+      ? [
+          `“${selectedName}”을 모셔왔으나 황제께서 원한 후궁은 아니었습니다.`,
+          result.text,
+        ].join("\n")
+      : [
+          `“${selectedName}”을 모셔왔으나……`,
+          "황제께서 원하신 후궁이 아니었습니다.",
+          result.text,
+        ].join("\n");
 
   return (
     <motion.div
@@ -32,16 +35,28 @@ const GameOverView = ({
       animate={{ opacity: 1 }}
       className="fixed inset-0 z-50 overflow-hidden bg-background"
     >
-      {result.image ? (
+      {result.video ? (
+        <video
+          src={result.video}
+          poster={result.image}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : result.image ? (
         <img
           src={result.image}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full object-cover ${
+            isNotBad ? "object-[center_43%]" : ""
+          }`}
         />
       ) : null}
       <div
         className={`absolute inset-0 ${
-          hasEndingImage
+          hasEndingMedia
             ? "bg-gradient-to-t from-black via-black/75 to-black/10"
             : "bg-imperial-pattern"
         }`}
@@ -51,7 +66,7 @@ const GameOverView = ({
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.18, duration: 0.55 }}
         className={`relative mx-auto flex min-h-full w-full max-w-2xl flex-col justify-end px-7 pb-12 pt-24 text-center sm:px-12 sm:pb-16 ${
-          hasEndingImage ? "" : "bg-card/80"
+          hasEndingMedia ? "" : "bg-card/80"
         }`}
       >
         <h1 className="type-hanzi-display mb-3 text-accent sm:mb-4">
@@ -63,14 +78,16 @@ const GameOverView = ({
         <p className="type-body-sm mb-5 whitespace-pre-line text-foreground/80 sm:mb-7">
           {endingText}
         </p>
-        <p className="type-page-title mb-7 text-accent sm:mb-9">
-          {isNotBad ? "NOT BAD" : "GAME OVER"}
-        </p>
+        {!isNotBad ? (
+          <p className="type-page-title mb-7 text-accent sm:mb-9">
+            GAME OVER
+          </p>
+        ) : null}
         <button
-          onClick={onRestart}
+          onClick={onReturnToIntro}
           className="cta-action cta-label max-w-none"
         >
-          다시 선택하기
+          처음으로 돌아가기
         </button>
       </motion.div>
     </motion.div>

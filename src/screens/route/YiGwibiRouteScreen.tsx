@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import bearImg from "@/assets/bear.jpg";
 import emperorLetterImg from "@/assets/emperor-letter.jpg";
 import ghostImg from "@/assets/ghost.jpg";
+import ghostWinVideo from "@/assets/routes/ghost-win.mp4";
 import templeImg from "@/assets/temple.jpg";
 import templePrayerVideo from "@/assets/temple-prayer.mp4";
 import { playSound, SOUNDS } from "@/lib/sounds";
@@ -96,7 +97,35 @@ const YiGwibiRouteScreen = () => {
           <CinematicSceneFrame
             chapter="第一幕 · 산길의 원혼"
             background={
-              <img src={ghostImg} alt="어둑한 산길에 나타난 원혼" />
+              <AnimatePresence initial={false}>
+                {showGhostAftermath ? (
+                  <motion.video
+                    key="ghost-win"
+                    src={ghostWinVideo}
+                    poster={ghostImg}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="absolute inset-0"
+                  />
+                ) : (
+                  <motion.img
+                    key="ghost-encounter"
+                    src={ghostImg}
+                    alt="어둑한 산길에 나타난 원혼"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="absolute inset-0"
+                  />
+                )}
+              </AnimatePresence>
             }
           >
             <div className="cinematic-copy">

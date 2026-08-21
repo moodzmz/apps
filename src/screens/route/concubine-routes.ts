@@ -10,6 +10,7 @@ import iSangjaeVideo from "@/assets/routes/i-sangjae.mp4";
 import jangBinVideo from "@/assets/routes/jang-bin.mp4";
 import jeongDabeungVideo from "@/assets/routes/jeong-dabeung.mp4";
 import junBinVideo from "@/assets/routes/jun-bin.mp4";
+import kimGwibiVideo from "@/assets/routes/kim-guibee.mp4";
 import { endingImages, type DeathInfo } from "@/screens/game-over/gameOverData";
 
 export interface RouteResult {
@@ -128,6 +129,7 @@ const kimGwibiEnding: DeathInfo = {
   title: "냉궁의 진노",
   chinese: "冷宮震怒",
   image: endingImages.coldPalaceFury,
+  video: kimGwibiVideo,
   text: "비록 이 몸이 총애와는 멀어졌다고 하나\n궁중의 법도를 모르는 게 아니다!\n네 놈이 나를 희롱하는 게냐!",
 };
 

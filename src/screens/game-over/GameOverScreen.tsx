@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { playSound, SOUNDS } from "@/lib/sounds";
+import { playSound, SOUNDS, stopSound } from "@/lib/sounds";
 import GameOverView from "@/screens/game-over/GameOverView";
 import {
   pickGameOverResult,
@@ -20,11 +20,15 @@ const GameOverScreen = () => {
   );
 
   useEffect(() => {
-    playSound(result.isNotBad ? SOUNDS.notbad : SOUNDS.gameover);
-  }, [result.isNotBad]);
+    if (!name) return;
+
+    const sound = result.isNotBad ? SOUNDS.notbad : SOUNDS.gameover;
+    playSound(sound);
+    return () => stopSound(sound);
+  }, [name, result.isNotBad]);
 
   if (!name) {
-    return <Navigate to="/play" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return (
@@ -32,7 +36,7 @@ const GameOverScreen = () => {
       result={result}
       selectedName={name}
       customDeath={state?.customDeath}
-      onRestart={() => navigate("/play")}
+      onReturnToIntro={() => navigate("/")}
     />
   );
 };

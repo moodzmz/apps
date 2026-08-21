@@ -15,12 +15,14 @@ import bearAttack from "@/assets/endings/bear-attack.jpg";
 import emptyHanded from "@/assets/endings/empty-handed.jpg";
 import missionFailed from "@/assets/endings/mission-failed.jpg";
 import coldPalaceFury from "@/assets/endings/cold-palace-fury.jpg";
+import forbearance from "@/assets/endings/forbearance.jpg";
 
 export type DeathInfo = {
   title: string;
   chinese: string;
   text: string;
   image?: string;
+  video?: string;
 };
 
 export const endingImages = {
@@ -41,11 +43,14 @@ export const endingImages = {
   emptyHanded,
   missionFailed,
   coldPalaceFury,
+  forbearance,
 };
 
 export type GameOverResult = DeathInfo & {
   isNotBad?: true;
 };
+
+const NOT_BAD_PROBABILITY = 0.4;
 
 export const punishments: GameOverResult[] = [
   {
@@ -125,7 +130,8 @@ export const punishments: GameOverResult[] = [
 export const notBadEnding: GameOverResult = {
   title: "묵인",
   chinese: "凝望遠方",
-  text: '그러나 폐하께서는 아무 말 없이\n창 너머 먼 곳을 바라보셨습니다.\n그 눈빛 속에\n그리운 이의 그림자가 어렸습니다.\n“……물러가거라.”\n목숨은 건졌으나,\n황제의 마음은 끝내 닿지 못한 곳에 있었습니다.',
+  image: endingImages.forbearance,
+  text: '폐하께서는 아무 말 없이 창 너머 먼 곳을 바라보셨습니다.…\n그 눈빛 속에 그리운 이의 그림자가 어렸습니다.\n“……물러가라.”\n오늘은 목숨은 건졌으나, 내일은 어떨지 모릅니다.',
   isNotBad: true,
 };
 
@@ -137,7 +143,7 @@ export const pickGameOverResult = (
   }
 
   const roll = Math.random();
-  if (roll < 0.05) {
+  if (roll < NOT_BAD_PROBABILITY) {
     return notBadEnding;
   }
 
