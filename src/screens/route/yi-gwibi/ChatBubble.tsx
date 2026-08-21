@@ -17,9 +17,11 @@ const ChatBubble = ({ entry, text = entry.text }: ChatBubbleProps) => {
 
   if (entry.speaker === "eunuch") {
     return (
-      <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-sm border border-primary/25 bg-primary/10 px-4 py-3 text-right shadow-[0_6px_14px_rgba(0,0,0,0.12)]">
-          <p className="type-body-sm whitespace-pre-line text-primary">“{text}”</p>
+      <div className="flex justify-end py-1">
+        <div className="max-w-[85%] text-right">
+          <p className="type-body-sm whitespace-pre-line text-primary [text-shadow:0_2px_10px_rgb(0_0_0/0.95)]">
+            “{text}”
+          </p>
         </div>
       </div>
     );
@@ -35,7 +37,7 @@ const ChatBubble = ({ entry, text = entry.text }: ChatBubbleProps) => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background/35 to-transparent" />
       </div>
-      <div className="max-w-[85%] rounded-sm border border-primary/20 bg-background/50 px-4 py-3 shadow-[0_6px_14px_rgba(0,0,0,0.12)]">
+      <div className="max-w-[85%] pt-0.5 [text-shadow:0_2px_10px_rgb(0_0_0/0.95)]">
         <p className="type-hanzi-eyebrow mb-1 text-primary/65">李貴妃</p>
         <p className="type-body whitespace-pre-line text-foreground">{text}</p>
       </div>

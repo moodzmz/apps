@@ -4,6 +4,8 @@ export const SOUNDS = {
   gameover: "/sounds/game_over.mp3",
   notbad: "/sounds/game_notbad.mp3",
   ending: "/sounds/game_ending.mp3",
+  bear: "/sounds/bear-roar.m4a",
+  owl: "/sounds/owl-call.mp3",
 } as const;
 
 export const TRUE_ENDING_MUSIC_REQUEST_KEY = "true-ending-music-request";
@@ -31,16 +33,16 @@ export const preloadSounds = (): Promise<void[]> => {
   return Promise.all(promises);
 };
 
-export const playSound = (src: string) => {
+export const playSound = (src: string, volume = 1) => {
   try {
     const cached = audioCache[src];
     if (cached) {
       cached.currentTime = 0;
-      cached.volume = 1.0;
+      cached.volume = volume;
       cached.play().catch((e) => console.warn("Sound play failed:", e));
     } else {
       const audio = new Audio(src);
-      audio.volume = 1.0;
+      audio.volume = volume;
       audio.play().catch((e) => console.warn("Sound play failed:", e));
       audioCache[src] = audio;
     }

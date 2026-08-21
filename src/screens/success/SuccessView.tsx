@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
+import trueEndingHands from "@/assets/endings/true-ending-hands.jpg";
 
 interface SuccessViewProps {
   selectedName: string;
-  image: string;
-  onRestart: () => void;
+  onReturnToIntro: () => void;
 }
 
 const getObjectParticle = (word: string) => {
@@ -12,7 +12,10 @@ const getObjectParticle = (word: string) => {
   return hasFinalConsonant ? "을" : "를";
 };
 
-const SuccessView = ({ selectedName, image, onRestart }: SuccessViewProps) => {
+const SuccessView = ({
+  selectedName,
+  onReturnToIntro,
+}: SuccessViewProps) => {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -20,9 +23,9 @@ const SuccessView = ({ selectedName, image, onRestart }: SuccessViewProps) => {
       className="fixed inset-0 z-50 overflow-hidden bg-background"
     >
       <img
-        src={image}
+        src={trueEndingHands}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-top"
+        className="absolute inset-0 h-full w-full object-cover object-[center_42%]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/10" />
       <motion.div
@@ -48,7 +51,7 @@ const SuccessView = ({ selectedName, image, onRestart }: SuccessViewProps) => {
           TRUE ENDING
         </p>
         <button
-          onClick={onRestart}
+          onClick={onReturnToIntro}
           className="cta-action cta-label max-w-none"
         >
           다시 선택하기

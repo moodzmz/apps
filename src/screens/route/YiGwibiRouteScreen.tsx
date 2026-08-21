@@ -7,7 +7,7 @@ import ghostImg from "@/assets/ghost.jpg";
 import ghostWinVideo from "@/assets/routes/ghost-win.mp4";
 import templeImg from "@/assets/temple.jpg";
 import templePrayerVideo from "@/assets/temple-prayer.mp4";
-import { playSound, SOUNDS } from "@/lib/sounds";
+import { playSound, SOUNDS, stopSound } from "@/lib/sounds";
 import { concubines } from "@/screens/play/concubines";
 import CinematicSceneFrame from "@/screens/route/components/CinematicSceneFrame";
 import OrnateChoiceButton from "@/screens/route/components/OrnateChoiceButton";
@@ -38,6 +38,20 @@ const YiGwibiRouteScreen = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
+  }, [step]);
+
+  useEffect(() => {
+    if (step !== "ghost" || showGhostAftermath) return;
+
+    playSound(SOUNDS.owl, 0.45);
+    return () => stopSound(SOUNDS.owl);
+  }, [showGhostAftermath, step]);
+
+  useEffect(() => {
+    if (step !== "bear") return;
+
+    playSound(SOUNDS.bear);
+    return () => stopSound(SOUNDS.bear);
   }, [step]);
 
   useEffect(() => {

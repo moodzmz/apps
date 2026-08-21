@@ -36,8 +36,7 @@ const SuccessScreen = () => {
   return (
     <SuccessView
       selectedName={name}
-      image={concubine.image}
-      onRestart={() => navigate("/play")}
+      onReturnToIntro={() => navigate("/")}
     />
   );
 };
