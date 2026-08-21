@@ -21,7 +21,7 @@ const ConcubineDetailScreen = ({
     <button
       type="button"
       onClick={onBack}
-      className="cta-label fixed left-4 top-5 z-20 border border-primary/45 bg-background/75 px-4 py-2 text-sm text-primary backdrop-blur-sm transition-colors hover:bg-primary/10 sm:left-8 sm:top-7"
+      className="cta-compact cta-label fixed left-4 top-5 z-20 bg-background/75 backdrop-blur-sm sm:left-8 sm:top-7"
     >
       돌아가기
     </button>
@@ -50,15 +50,15 @@ const ConcubineDetailScreen = ({
           transition={{ delay: 0.12 }}
           className="mx-auto flex w-full max-w-xl flex-1 flex-col"
         >
-          <p className="text-sm tracking-[0.24em] text-primary/80">後宮</p>
-          <h1 className="mt-2 text-4xl text-primary text-shadow-gold sm:text-5xl">
+          <p className="type-hanzi-eyebrow text-primary/80">後宮</p>
+          <h1 className="type-page-title mt-2 text-primary text-shadow-gold">
             {concubine.name}
           </h1>
-          <p className="mt-4 border-l-2 border-primary/60 pl-4 text-lg leading-[1.8] text-foreground sm:text-xl">
+          <blockquote className="type-lead mt-4 border-l-2 border-primary/60 pl-4 text-foreground">
             {concubine.title}
-          </p>
+          </blockquote>
           <div className="my-7 h-px w-full bg-gradient-to-r from-primary/55 via-primary/15 to-transparent" />
-          <p className="text-base leading-[2] text-muted-foreground sm:text-lg">
+          <p className="type-body text-muted-foreground">
             {concubine.description}
           </p>
 
@@ -66,7 +66,7 @@ const ConcubineDetailScreen = ({
             <button
               type="button"
               onClick={onChoose}
-              className="cta-label w-full border-2 border-primary/55 bg-background/60 px-6 py-4 text-xl text-primary transition-colors hover:bg-primary/10 sm:text-2xl"
+              className="cta-action cta-label max-w-none"
             >
               이 후궁을 모신다
             </button>

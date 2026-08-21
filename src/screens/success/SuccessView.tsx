@@ -31,25 +31,25 @@ const SuccessView = ({ selectedName, image, onRestart }: SuccessViewProps) => {
         transition={{ delay: 0.18, duration: 0.55 }}
         className="relative mx-auto flex min-h-full w-full max-w-2xl flex-col justify-end px-7 pb-12 pt-24 text-center sm:px-12 sm:pb-16"
       >
-        <p className="mb-3 font-title text-5xl text-primary text-shadow-gold sm:text-6xl">
+        <h1 className="type-hanzi-display mb-3 text-primary text-shadow-gold">
           龍心大悅
-        </p>
-        <p className="mb-5 text-lg text-foreground sm:text-xl">
+        </h1>
+        <h2 className="type-section-title mb-5 text-foreground">
           황제의 마음이 크게 기뻐하였다
-        </p>
-        <p className="mb-7 text-sm leading-[1.8] text-foreground/80 sm:text-base">
+        </h2>
+        <p className="type-body-sm mb-7 text-foreground/80">
           “{selectedName}”{getObjectParticle(selectedName)} 정확히 모셔왔다.
           <br />
           황제께서는 크게 기뻐하시며
           <br />
           당신에게 금 백 냥을 하사하셨다.
         </p>
-        <p className="mb-8 text-4xl text-primary text-shadow-gold sm:text-5xl">
+        <p className="type-page-title mb-8 text-primary text-shadow-gold">
           TRUE ENDING
         </p>
         <button
           onClick={onRestart}
-          className="cta-label border border-primary/45 bg-black/20 px-8 py-3 text-lg text-primary transition-colors hover:bg-primary/10"
+          className="cta-action cta-label max-w-none"
         >
           다시 선택하기
         </button>

@@ -33,13 +33,13 @@ const IndexScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background bg-imperial-pattern flex flex-col relative overflow-hidden">
-      <div className="w-full h-1 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+    <main className="relative flex min-h-[100svh] flex-col overflow-hidden bg-background bg-imperial-pattern">
+      <div className="h-1 w-full bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="flex-1 flex flex-col items-center justify-center px-4"
+        className="flex flex-1 flex-col items-center justify-center px-4 py-8"
       >
         <motion.div
           initial={{ y: 20, opacity: 0 }}
@@ -47,14 +47,14 @@ const IndexScreen = () => {
           transition={{ delay: 0.3 }}
           className="max-w-xl text-center"
         >
-          <p className="font-title mb-3 text-6xl text-primary text-shadow-gold sm:text-7xl md:text-8xl">
+          <h1 className="type-hanzi-hero mb-3 text-primary text-shadow-gold">
             綠頭牌
-          </p>
-          <p className="mb-1 text-lg text-foreground sm:text-xl">
+          </h1>
+          <h2 className="type-section-title mb-1 text-foreground">
             ≪녹두패:운명의 명부≫
-          </p>
-          <div className="w-16 sm:w-24 h-px bg-primary/40 mx-auto my-4 sm:my-6" />
-          <div className="mb-6 space-y-2 px-2 text-sm leading-relaxed text-muted-foreground sm:mb-8 sm:text-base">
+          </h2>
+          <div className="mx-auto my-4 h-px w-16 bg-primary/40 sm:my-6 sm:w-24" />
+          <div className="type-body-sm mb-6 space-y-1.5 px-2 text-muted-foreground sm:mb-8">
             {[
               "당신은 오늘 처음 황궁에 든 신참 내관.",
               "",
@@ -83,8 +83,8 @@ const IndexScreen = () => {
             whileTap={ready ? { scale: 0.95 } : {}}
             onClick={ready ? handleStart : undefined}
             disabled={!ready}
-            className={`cta-label px-8 py-3 text-xl text-primary transition-all sm:px-10 sm:py-4 sm:text-2xl ${
-              ready ? "hover:bg-primary/10 cursor-pointer" : "opacity-50 cursor-not-allowed"
+            className={`cta-action cta-label mx-auto ${
+              ready ? "cursor-pointer" : "cursor-not-allowed opacity-50"
             }`}
           >
             {ready ? "명부를 펼치다" : "준비 중..."}
@@ -92,8 +92,8 @@ const IndexScreen = () => {
         </motion.div>
       </motion.div>
 
-      <div className="w-full h-1 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-    </div>
+      <div className="h-1 w-full bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+    </main>
   );
 };
 

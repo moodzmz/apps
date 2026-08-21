@@ -16,18 +16,27 @@ const ConcubineVideoScreen = ({
   onComplete,
 }: ConcubineVideoScreenProps) => {
   const hasCompleted = useRef(false);
+  const onCompleteRef = useRef(onComplete);
   const hasVideo = Boolean(concubine.videoSrc);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   const complete = () => {
     if (hasCompleted.current) return;
     hasCompleted.current = true;
-    onComplete();
+    onCompleteRef.current();
   };
 
   useEffect(() => {
     if (hasVideo) return;
     // Until each route has its own film, this holds the same pacing and handoff.
-    const timer = window.setTimeout(complete, FALLBACK_DURATION);
+    const timer = window.setTimeout(() => {
+      if (hasCompleted.current) return;
+      hasCompleted.current = true;
+      onCompleteRef.current();
+    }, FALLBACK_DURATION);
     return () => window.clearTimeout(timer);
   }, [hasVideo]);
 
@@ -63,22 +72,22 @@ const ConcubineVideoScreen = ({
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/30" />
       <div className="absolute inset-x-6 bottom-[15%] text-center sm:inset-x-12">
-        <motion.p
+        <motion.h1
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="text-xl leading-[1.8] text-foreground sm:text-2xl"
+          className="type-section-title text-foreground"
         >
           {caption}
-        </motion.p>
-        <motion.p
+        </motion.h1>
+        <motion.h2
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
-          className="mt-3 text-xs tracking-[0.2em] text-primary/80"
+          className="type-hanzi-eyebrow mt-3 text-primary/80"
         >
           宮門深處
-        </motion.p>
+        </motion.h2>
       </div>
       <button
         type="button"

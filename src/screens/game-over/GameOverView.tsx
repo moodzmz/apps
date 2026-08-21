@@ -54,21 +54,21 @@ const GameOverView = ({
           hasEndingImage ? "" : "bg-card/80"
         }`}
       >
-        <p className="mb-3 font-title text-4xl text-accent sm:mb-4 sm:text-5xl">
+        <h1 className="type-hanzi-display mb-3 text-accent sm:mb-4">
           {result.chinese}
-        </p>
-        <p className="mb-2 text-lg text-foreground sm:text-xl">
+        </h1>
+        <h2 className="type-section-title mb-2 text-foreground">
           {result.title}
-        </p>
-        <p className="mb-5 whitespace-pre-line text-sm leading-[1.8] text-foreground/80 sm:mb-7 sm:text-base">
+        </h2>
+        <p className="type-body-sm mb-5 whitespace-pre-line text-foreground/80 sm:mb-7">
           {endingText}
         </p>
-        <p className="mb-7 text-4xl text-accent sm:mb-9 sm:text-5xl">
+        <p className="type-page-title mb-7 text-accent sm:mb-9">
           {isNotBad ? "NOT BAD" : "GAME OVER"}
         </p>
         <button
           onClick={onRestart}
-          className="cta-label border border-primary/45 bg-black/20 px-6 py-2.5 text-xl text-primary transition-colors hover:bg-primary/10 sm:px-8 sm:py-3"
+          className="cta-action cta-label max-w-none"
         >
           다시 선택하기
         </button>

@@ -127,8 +127,8 @@ const ChoiceButton = ({
   <button
     onClick={onClick}
     disabled={disabled}
-    className={`cta-label w-full max-w-sm border-2 border-primary/50 px-6 py-3 text-base text-primary transition-colors sm:text-lg ${
-      disabled ? "cursor-not-allowed opacity-45" : "hover:bg-primary/10"
+    className={`cta-action cta-label ${
+      disabled ? "cursor-not-allowed opacity-45" : ""
     }`}
   >
     {label}
@@ -145,7 +145,7 @@ const ChatBubble = ({
   if (entry.speaker === "system") {
     return (
       <div className="py-1 text-center">
-        <p className="text-sm tracking-[0.18em] text-primary/55 sm:text-base">{text}</p>
+        <p className="type-body-sm tracking-[0.18em] text-primary/55">{text}</p>
       </div>
     );
   }
@@ -154,7 +154,7 @@ const ChatBubble = ({
     return (
       <div className="flex justify-end">
         <div className="max-w-[85%] rounded-sm border border-primary/25 bg-primary/10 px-4 py-3 text-right shadow-[0_6px_14px_rgba(0,0,0,0.12)]">
-          <p className="whitespace-pre-line text-sm leading-relaxed text-primary sm:text-base">
+          <p className="type-body-sm whitespace-pre-line text-primary">
             "{text}"
           </p>
         </div>
@@ -173,8 +173,8 @@ const ChatBubble = ({
         <div className="absolute inset-0 bg-gradient-to-t from-background/35 to-transparent" />
       </div>
       <div className="max-w-[85%] rounded-sm border border-primary/20 bg-background/50 px-4 py-3 shadow-[0_6px_14px_rgba(0,0,0,0.12)]">
-        <p className="mb-1 text-xs tracking-[0.22em] text-primary/65 sm:text-sm">李貴妃</p>
-        <p className="whitespace-pre-line text-base leading-relaxed text-foreground sm:text-lg">
+        <p className="type-hanzi-eyebrow mb-1 text-primary/65">李貴妃</p>
+        <p className="type-body whitespace-pre-line text-foreground">
           {text}
         </p>
       </div>
@@ -358,14 +358,14 @@ const YiGwibiRouteScreen = () => {
                     transition={{ duration: 0.48 }}
                     className="mx-auto w-full max-w-xl"
                   >
-                    <h1 className="mb-5 text-center text-3xl text-primary text-shadow-gold sm:text-4xl">
+                    <h1 className="type-page-title mb-5 text-center text-primary text-shadow-gold">
                       원혼
                     </h1>
-                    <p className="break-keep text-center text-base leading-[2] text-foreground/80 sm:text-lg">
+                    <p className="type-body break-keep text-center text-foreground/80">
                       불당으로 향하는 어둑한 산길.
                       {"\n"}홀연, 앞길에 하얀 형체가 나타났다.
                     </p>
-                    <p className="mt-5 break-keep text-center text-2xl leading-[1.7] text-accent sm:text-3xl">
+                    <p className="type-section-title mt-5 break-keep text-center text-accent">
                       “억울하다… 억울하다…”
                     </p>
 
@@ -392,14 +392,14 @@ const YiGwibiRouteScreen = () => {
                     transition={{ duration: 0.52 }}
                     className="mx-auto w-full max-w-xl"
                   >
-                    <h1 className="mb-5 text-center text-3xl text-primary text-shadow-gold sm:text-4xl">
+                    <h1 className="type-page-title mb-5 text-center text-primary text-shadow-gold">
                       원혼
                     </h1>
-                    <p className="break-keep text-center text-lg leading-[1.9] text-foreground sm:text-xl">
+                    <p className="type-lead break-keep text-center text-foreground">
                       “소인은 불당으로 향하는 길이옵니다.
                       {"\n"}당신의 천도를 빌어 드리겠소.”
                     </p>
-                    <p className="mt-7 break-keep whitespace-pre-line text-center text-base leading-[2] text-foreground/75 sm:text-lg">
+                    <p className="type-body mt-7 break-keep whitespace-pre-line text-center text-foreground/75">
                       혼백은 고이 미소 짓더니 천천히 사라졌다.
                       {"\n"}그녀가 서 있던 자리에는 고기만두 하나가 놓여 있었다.
                       {"\n"}당신은 그것을 품에 넣고 다시 길을 재촉했다.
@@ -439,10 +439,10 @@ const YiGwibiRouteScreen = () => {
                 transition={{ duration: 0.7 }}
                 className="mx-auto w-full max-w-xl"
               >
-                <h1 className="mb-5 text-center text-3xl text-primary text-shadow-gold sm:text-4xl">
+                <h1 className="type-page-title mb-5 text-center text-primary text-shadow-gold">
                   곰
                 </h1>
-                <p className="break-keep text-center text-base leading-[2] text-foreground/80 sm:text-lg">
+                <p className="type-body break-keep text-center text-foreground/80">
                   선은사의 처마가 나무 사이로 어렴풋이 보이기 시작했다.
                   {"\n"}그때였다. 숲에서 거대한 곰 한 마리가 뛰쳐나왔다.
                 </p>
@@ -499,10 +499,10 @@ const YiGwibiRouteScreen = () => {
                 transition={{ duration: 0.65 }}
                 className="mx-auto w-full max-w-xl text-center"
               >
-                <h1 className="mb-5 text-3xl text-primary text-shadow-gold sm:text-4xl">
+                <h1 className="type-page-title mb-5 text-primary text-shadow-gold">
                   선은사 불당
                 </h1>
-                <p className="break-keep text-base leading-[1.9] text-foreground/80 sm:text-lg sm:leading-[2]">
+                <p className="type-body break-keep text-foreground/80">
                   은은한 향불을 앞에 두고 간절히 기도하는 가느다란 손.
                   {"\n"}그녀가 천천히 고개를 돌렸다.
                   {"\n"}이귀비는 과연 소문대로 아름다웠다.
@@ -514,10 +514,10 @@ const YiGwibiRouteScreen = () => {
                   transition={{ delay: 0.35, duration: 0.55 }}
                   className="mt-6 space-y-3"
                 >
-                  <p className="break-keep text-sm leading-[1.9] text-foreground/70 sm:text-base">
+                  <p className="type-body-sm break-keep text-foreground/70">
                     “황제 폐하의 명으로 귀비 마마를 모시러 왔사옵니다.”
                   </p>
-                  <p className="break-keep text-base leading-[1.9] text-foreground/90 sm:text-lg">
+                  <p className="type-body break-keep text-foreground/90">
                     “아직 기도가 끝나지 않았으니,
                     {"\n"}본궁은 폐하를 모실 수 없다 전하게.”
                   </p>
@@ -565,8 +565,8 @@ const YiGwibiRouteScreen = () => {
               className="relative z-10 mx-auto flex h-[100svh] w-full max-w-3xl flex-col px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7"
             >
               <header className="shrink-0 border-b border-primary/20 pb-4 text-center">
-                <p className="text-xs tracking-[0.32em] text-primary/55">御書</p>
-                <h1 className="mt-2 text-2xl text-primary text-shadow-gold sm:text-3xl">
+                <p className="type-hanzi-eyebrow text-primary/55">御書</p>
+                <h1 className="type-section-title mt-2 text-primary text-shadow-gold">
                   선은사 불당
                 </h1>
               </header>

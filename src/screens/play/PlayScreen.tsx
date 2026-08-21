@@ -92,40 +92,40 @@ const PlayScreen = () => {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-background bg-imperial-pattern">
-      <div className="w-full h-1 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+    <main className="relative flex h-[100svh] flex-col overflow-hidden bg-background bg-imperial-pattern">
+      <div className="h-1 w-full shrink-0 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="flex flex-1 flex-col justify-center"
+        className="flex min-h-0 flex-1 flex-col justify-center"
       >
-        <div className="px-4 pb-8 pt-10 text-center sm:pb-10 sm:pt-14">
-          <motion.p
+        <header className="shrink-0 px-4 pb-5 pt-7 text-center sm:pb-6 sm:pt-8">
+          <motion.h1
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="mb-3 text-3xl text-primary text-shadow-gold sm:text-4xl md:text-5xl"
+            className="type-page-title mb-2 text-primary text-shadow-gold"
           >
             황제가 원하는 후궁은?
-          </motion.p>
-          <p className="text-sm text-muted-foreground sm:text-base">
+          </motion.h1>
+          <p className="type-body-sm text-muted-foreground">
             폐하께서 마음에 둔 이는 누구일꼬...
           </p>
-        </div>
+        </header>
 
-        <div className="relative">
+        <div className="relative shrink-0">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 bg-gradient-to-r from-background/70 to-transparent sm:w-8" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 bg-gradient-to-l from-background/70 to-transparent sm:w-8" />
 
           <div className="overflow-hidden" ref={emblaRef}>
-            <div className="flex touch-pan-y px-2 pb-1 pt-3 sm:px-6 lg:px-10">
+            <div className="flex touch-pan-y px-2 py-2 sm:px-6 lg:px-10">
               {concubines.map((concubine, i) => (
                 <motion.div
                   key={concubine.id}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 }}
-                  className="flex min-w-0 shrink-0 basis-[76%] justify-center px-2 sm:basis-[360px] sm:px-4 lg:basis-[400px]"
+                  className="flex min-w-0 shrink-0 basis-[76%] justify-center px-2 sm:basis-[324px] sm:px-3 lg:basis-[348px]"
                 >
                   <div
                     className={`transition-all duration-300 ${
@@ -149,12 +149,12 @@ const PlayScreen = () => {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-3 px-4 pb-9 sm:mt-10 sm:pb-12">
+        <nav aria-label="후궁 목록 이동" className="flex shrink-0 items-center justify-center gap-3 px-4 pt-4 sm:pt-5">
           <button
             type="button"
             onClick={handlePrev}
             disabled={!canScrollPrev}
-            className="cta-label min-w-[88px] border border-primary/35 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-35 sm:text-base"
+            className="cta-compact cta-label min-w-[88px]"
           >
             이전
           </button>
@@ -179,16 +179,16 @@ const PlayScreen = () => {
             type="button"
             onClick={handleNext}
             disabled={!canScrollNext}
-            className="cta-label min-w-[88px] border border-primary/35 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-35 sm:text-base"
+            className="cta-compact cta-label min-w-[88px]"
           >
             다음
           </button>
-        </div>
+        </nav>
 
       </motion.div>
 
-      <div className="w-full h-1 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-    </div>
+      <div className="h-1 w-full shrink-0 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+    </main>
   );
 };
 

@@ -20,7 +20,7 @@ const ConcubineCard = ({
   return (
     <motion.div
       whileTap={{ scale: 0.97 }}
-      className="flex w-full max-w-[300px] cursor-pointer flex-col items-center select-none sm:max-w-[340px]"
+      className="flex w-full max-w-[280px] cursor-pointer flex-col items-center select-none sm:max-w-[300px]"
       onClick={onClick}
     >
       <div className="relative w-full overflow-hidden rounded-sm border-2 border-primary/40 transition-colors duration-300 hover:border-primary/80">
@@ -50,10 +50,10 @@ const ConcubineCard = ({
 
         {/* Name overlay */}
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background/95 via-background/60 to-transparent p-3 sm:p-4 pt-8 sm:pt-10">
-          <p className="text-center text-2xl text-primary text-shadow-gold sm:text-3xl">
+          <h2 className="type-section-title text-center text-primary text-shadow-gold">
             {name}
-          </p>
-          <p className="mt-1 text-center text-sm text-muted-foreground sm:text-base">
+          </h2>
+          <p className="type-body-sm mt-1 line-clamp-2 text-center text-muted-foreground">
             {title}
           </p>
         </div>
