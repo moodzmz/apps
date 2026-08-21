@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import bearImg from "@/assets/bear.jpg";
+import emperorLetterImg from "@/assets/emperor-letter.jpg";
 import ghostImg from "@/assets/ghost.jpg";
 import templeImg from "@/assets/temple.jpg";
 import templePrayerVideo from "@/assets/temple-prayer.mp4";
@@ -234,9 +235,9 @@ const YiGwibiRouteScreen = () => {
           <main className="relative isolate h-[100svh] overflow-hidden bg-black">
             <div className="absolute inset-0 -z-20">
               <img
-                src={templeImg}
+                src={emperorLetterImg}
                 alt=""
-                className="h-full w-full scale-[1.02] object-cover object-center opacity-55 blur-[1px]"
+                className="h-full w-full scale-[1.02] object-cover object-[38%_center] opacity-55 blur-[1px] sm:object-center"
               />
             </div>
             <div className="absolute inset-0 -z-10 bg-black/65" />
@@ -260,9 +261,9 @@ const YiGwibiRouteScreen = () => {
                 className="min-h-0 flex-1 space-y-4 overflow-y-auto px-1 py-5 [scrollbar-width:none] sm:px-3 sm:py-6 [&::-webkit-scrollbar]:hidden"
               >
                 <AnimatePresence initial={false}>
-                  {revealedEntries.map((entry, index) => (
+                  {revealedEntries.map((entry) => (
                     <motion.div
-                      key={`${entry.speaker}-${index}-${entry.text}`}
+                      key={entry.id}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.28 }}
@@ -272,7 +273,7 @@ const YiGwibiRouteScreen = () => {
                   ))}
                   {activeEntry ? (
                     <motion.div
-                      key={`typing-${activeEntry.speaker}-${revealedEntries.length}`}
+                      key={activeEntry.id}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}

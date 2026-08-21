@@ -64,11 +64,32 @@ const ScriptedRouteScreen = ({ route }: ScriptedRouteScreenProps) => {
         <CinematicSceneFrame
           chapter="傳旨 · 교지를 전하다"
           background={
-            <img
-              src={currentScene.image}
-              alt={currentScene.imageAlt}
-              className="object-top"
-            />
+            currentScene.video ? (
+              <>
+                <img
+                  src={currentScene.image}
+                  alt=""
+                  className="absolute inset-0 scale-110 object-cover object-top opacity-55 blur-xl"
+                />
+                <video
+                  src={currentScene.video}
+                  poster={currentScene.image}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${currentScene.imageAlt}의 처소`}
+                  className="absolute inset-0 object-cover sm:object-contain"
+                />
+              </>
+            ) : (
+              <img
+                src={currentScene.image}
+                alt={currentScene.imageAlt}
+                className="object-top"
+              />
+            )
           }
         >
           <div className="cinematic-copy">

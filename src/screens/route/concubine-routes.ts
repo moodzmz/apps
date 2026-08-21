@@ -5,6 +5,11 @@ import img2 from "@/assets/concubine-2-changpao.jpg";
 import img3 from "@/assets/concubine-3-changpao.jpg";
 import img4 from "@/assets/concubine-4-changpao.jpg";
 import img5 from "@/assets/concubine-5-changpao.jpg";
+import heoSangjaeVideo from "@/assets/routes/heo-sangjae.mp4";
+import iSangjaeVideo from "@/assets/routes/i-sangjae.mp4";
+import jangBinVideo from "@/assets/routes/jang-bin.mp4";
+import jeongDabeungVideo from "@/assets/routes/jeong-dabeung.mp4";
+import junBinVideo from "@/assets/routes/jun-bin.mp4";
 import { endingImages, type DeathInfo } from "@/screens/game-over/gameOverData";
 
 export interface RouteResult {
@@ -24,6 +29,7 @@ export interface ScriptedRouteScene {
   id: string;
   image: string;
   imageAlt: string;
+  video?: string;
   overline?: string;
   narrative: string;
   quote?: string;
@@ -66,6 +72,7 @@ const createShortRoute = ({
   routeId,
   name,
   image,
+  video,
   narrative,
   quote,
   customDeath,
@@ -77,6 +84,7 @@ const createShortRoute = ({
   routeId: string;
   name: string;
   image: string;
+  video?: string;
   narrative: string;
   quote?: string;
   customDeath: DeathInfo;
@@ -94,6 +102,7 @@ const createShortRoute = ({
       id: "audience",
       image,
       imageAlt: name,
+      video,
       narrative,
       quote,
       actions: [
@@ -133,6 +142,7 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     routeId: "jang-bin",
     name: "장빈",
     image: img1,
+    video: jangBinVideo,
     narrative:
       "장빈의 궁에 들자, 먼지 한 점 없이 닦인 병장기와 오래된 휘장이 먼저 눈에 들어왔다.\n그녀는 이미 황제의 마음이 자신에게서 떠났음을 알고 있었으나, 끝내 예를 잃지 않은 채 당신을 맞이했다.",
     quote: "예전처럼 다시 한 번만 저를 봐주시옵소서.",
@@ -148,6 +158,7 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     routeId: "jun-bin",
     name: "준빈",
     image: img2,
+    video: junBinVideo,
     narrative:
       "준빈의 처소에는 은은한 탕약 냄새가 감돌았다.\n그녀는 마치 늘 그 자리에 있었던 사람처럼 차분히 앉아 당신의 전갈을 기다리고 있었다.",
     quote: "따뜻한 탕약처럼 곁을 데워드리겠사옵니다.",
@@ -161,6 +172,7 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     routeId: "jeong-dabeung",
     name: "정답응",
     image: img3,
+    video: jeongDabeungVideo,
     narrative:
       "정답응의 처소 앞에는 아직 따끈한 야참 냄새가 남아 있었다.\n당신을 본 그녀는 반가운지 눈을 반짝였으나, 황제가 찾는 밤의 기류와는 어딘가 어긋나 있었다.",
     quote: "시침도 좋지만… 먼저 야참은 어떠하옵니까?",
@@ -174,6 +186,7 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     routeId: "i-sangjae",
     name: "이상재",
     image: img4,
+    video: iSangjaeVideo,
     narrative:
       "한참을 기다린 끝에야 이상재의 문이 반쯤 열렸다.\n그녀는 세상 일에 마음을 두지 않는 얼굴로 당신을 훑어보며, 황명의 무게조차 멀찍이 두려 하는 듯했다.",
     quote: "굳이 찾으셨다면 나가겠사오나, 아니면 이만 물러가겠사옵니다.",
@@ -187,6 +200,7 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     routeId: "heo-sangjae",
     name: "허상재",
     image: img5,
+    video: heoSangjaeVideo,
     narrative:
       "허상재의 처소에서는 늦은 밤에도 현과 비파 소리가 그치지 않았다.\n그녀는 음악을 멈추며 웃었지만, 그 미소에는 황제를 향한 절절함보다 무대의 여운이 더 짙게 남아 있었다.",
     quote: "오늘 밤은 악기 대신 제 마음을 들려드리겠사옵니다.",

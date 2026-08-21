@@ -3,6 +3,10 @@ import type { ChatEntry } from "@/screens/route/yi-gwibi/yiGwibiStory";
 
 const TYPEWRITER_BASE_DELAY = 34;
 
+export interface ChatMessage extends ChatEntry {
+  id: string;
+}
+
 const getTypewriterDelay = (character: string) => {
   if (character === "\n") return 260;
   if (character === " ") return 18;
@@ -12,12 +16,13 @@ const getTypewriterDelay = (character: string) => {
 };
 
 const useTypewriterChat = () => {
-  const [revealedEntries, setRevealedEntries] = useState<ChatEntry[]>([]);
-  const [activeEntry, setActiveEntry] = useState<ChatEntry | null>(null);
+  const [revealedEntries, setRevealedEntries] = useState<ChatMessage[]>([]);
+  const [activeEntry, setActiveEntry] = useState<ChatMessage | null>(null);
   const [activeText, setActiveText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const timeoutRef = useRef<number | null>(null);
   const runIdRef = useRef(0);
+  const messageIdRef = useRef(0);
 
   useEffect(
     () => () => {
@@ -32,6 +37,10 @@ const useTypewriterChat = () => {
   const queueEntries = (entries: ChatEntry[], onComplete?: () => void) => {
     if (isTyping) return;
 
+    const messages = entries.map((entry) => ({
+      ...entry,
+      id: `chat-${messageIdRef.current++}`,
+    }));
     const runId = runIdRef.current + 1;
     runIdRef.current = runId;
     setIsTyping(true);
@@ -41,7 +50,7 @@ const useTypewriterChat = () => {
     const typeEntry = () => {
       if (runIdRef.current !== runId) return;
 
-      const entry = entries[entryIndex];
+      const entry = messages[entryIndex];
       if (!entry) {
         setIsTyping(false);
         onComplete?.();
