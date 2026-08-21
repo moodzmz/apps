@@ -97,7 +97,7 @@ const PlayScreen = () => {
             황제가 원하는 후궁은?
           </motion.h1>
           <p className="type-body-sm text-muted-foreground">
-            폐하께서 마음에 둔 이는 누구일꼬...
+            폐하께서 마음에 둔 이는 누구일꼬……
           </p>
         </header>
 

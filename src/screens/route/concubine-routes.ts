@@ -153,7 +153,7 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     customDeath: {
       title: "창끝의 화",
       chinese: "槍端之禍",
-      text: "장빈은 말없이 창끝을 내려다보더니, 당신의 무례를 더는 참지 않았습니다.\n발걸음을 그르친 순간 팔자에도 없던 피를 보았습니다.",
+      text: "장빈은 말없이 창끝을 내려다보더니, 당신의 무례를 더는 참지 않았습니다.\n한 걸음 잘못 내디딘 순간, 서늘한 창끝이 목전에 닿았습니다.",
     },
   }),
   "jun-bin": createShortRoute({
@@ -162,12 +162,12 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     image: img2,
     video: junBinVideo,
     narrative:
-      "준빈의 처소에는 은은한 탕약 냄새가 감돌았다.\n그녀는 마치 늘 그 자리에 있었던 사람처럼 차분히 앉아 당신의 전갈을 기다리고 있었다.",
+      "준빈의 처소에는 은은한 탕약 냄새가 감돌았다.\n그녀는 오래전부터 이 순간을 기다려 온 듯 차분히 당신의 전갈을 들었다.",
     quote: "따뜻한 탕약처럼 곁을 데워드리겠사옵니다.",
     customDeath: {
       title: "약탕의 실수",
       chinese: "藥湯之失",
-      text: "준빈을 재촉하던 손길이 약탕 그릇을 건드렸습니다.\n엎질러진 탕약과 함께 궁인들의 비명이 터졌고, 모든 책임은 당신 몫이 되었습니다.",
+      text: "준빈을 재촉하던 손길이 약탕 그릇을 건드렸습니다.\n뜨거운 탕약이 비단 위로 쏟아지자 궁인들의 비명이 터졌고, 그 책임은 고스란히 당신에게 돌아왔습니다.",
     },
   }),
   "jeong-dabeung": createShortRoute({
@@ -176,8 +176,8 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     image: img3,
     video: jeongDabeungVideo,
     narrative:
-      "정답응의 처소 앞에는 아직 따끈한 야참 냄새가 남아 있었다.\n당신을 본 그녀는 반가운지 눈을 반짝였으나, 황제가 찾는 밤의 기류와는 어딘가 어긋나 있었다.",
-    quote: "시침도 좋지만… 먼저 야참은 어떠하옵니까?",
+      "정답응의 처소 앞에는 아직 따끈한 야참 냄새가 감돌았다.\n당신을 본 그녀는 반가운 듯 눈을 반짝였으나, 황명을 전해 듣고도 관심은 야참상에 머물러 있었다.",
+    quote: "시침도 좋지만…… 먼저 야참은 어떠하옵니까?",
     customDeath: {
       title: "야참 소동",
       chinese: "夜饌騷動",
@@ -190,12 +190,12 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     image: img4,
     video: iSangjaeVideo,
     narrative:
-      "한참을 기다린 끝에야 이상재의 문이 반쯤 열렸다.\n그녀는 세상 일에 마음을 두지 않는 얼굴로 당신을 훑어보며, 황명의 무게조차 멀찍이 두려 하는 듯했다.",
-    quote: "굳이 찾으셨다면 나가겠사오나, 아니면 이만 물러가겠사옵니다.",
+      "한참을 기다린 끝에야 이상재가 처소의 문을 반쯤 열었다.\n그녀는 무심한 눈길로 당신을 바라보았다. 황명이라는 말에도 조금도 동요하지 않았다.",
+    quote: "폐하께서 정녕 본궁을 찾으셨다면 따르겠다. 아니라면 이만 물러가라.",
     customDeath: {
       title: "문전박대",
       chinese: "閉門逐客",
-      text: "재촉하는 소리에 문이 완전히 닫혀 버렸습니다.\n당신은 문틈에 손을 끼운 채 쓰러졌고, 돌아온 것은 황제의 냉담한 문책뿐이었습니다.",
+      text: "재촉하는 소리에 문이 완전히 닫혀 버렸습니다.\n문틈에 손을 끼인 채 쓰러진 당신에게는 폐하의 차가운 문책까지 내려졌습니다.",
     },
   }),
   "heo-sangjae": createShortRoute({
@@ -204,12 +204,12 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
     image: img5,
     video: heoSangjaeVideo,
     narrative:
-      "허상재의 처소에서는 늦은 밤에도 현과 비파 소리가 그치지 않았다.\n그녀는 음악을 멈추며 웃었지만, 그 미소에는 황제를 향한 절절함보다 무대의 여운이 더 짙게 남아 있었다.",
+      "허상재의 처소에서는 늦은 밤에도 현과 비파 소리가 그치지 않았다.\n그녀는 음악을 멈추며 웃었지만, 그 미소에는 황제를 향한 그리움보다 가락의 흥취가 더 짙게 남아 있었다.",
     quote: "오늘 밤은 악기 대신 제 마음을 들려드리겠사옵니다.",
     customDeath: {
       title: "악률의 파문",
       chinese: "樂律之禍",
-      text: "허상재를 다그치던 순간, 줄 하나가 사납게 끊어졌습니다.\n날카로운 줄끝이 뺨을 스치고 지나가며, 공연한 소란만 궁에 남겼습니다.",
+      text: "허상재를 다그치던 순간, 줄 하나가 사납게 끊어졌습니다.\n날카로운 줄끝이 뺨을 스쳤고, 처소 안에는 비명과 소란이 번졌습니다.",
     },
   }),
   "kim-gwibi": {

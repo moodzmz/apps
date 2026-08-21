@@ -157,7 +157,7 @@ const YiGwibiRouteScreen = () => {
                       불당으로 향하는 어둑한 산길.{"\n"}홀연, 앞길에 하얀 형체가 나타났다.
                     </p>
                     <p className="type-section-title cinematic-quote mt-3 break-keep">
-                      “억울하다… 억울하다…”
+                      “억울하다…… 억울하다……”
                     </p>
                     <div className="cinematic-choices max-w-4xl">
                       <OrnateChoiceButton
@@ -186,7 +186,7 @@ const YiGwibiRouteScreen = () => {
                       “소인은 불당으로 향하는 길이옵니다.{"\n"}당신의 천도를 빌어 드리겠소.”
                     </p>
                     <p className="type-body cinematic-narrative mt-3 break-keep whitespace-pre-line">
-                      혼백은 고이 미소 짓더니 천천히 사라졌다.{"\n"}그녀가 서 있던 자리에는 고기만두 하나가 놓여 있었다.{"\n"}당신은 그것을 품에 넣고 다시 길을 재촉했다.
+                      혼백은 희미하게 미소 짓더니 천천히 사라졌다.{"\n"}그녀가 서 있던 자리에는 고기만두 하나가 놓여 있었다.{"\n"}당신은 그것을 품에 넣고 다시 길을 재촉했다.
                     </p>
                     <div className="cinematic-choices max-w-md">
                       <OrnateChoiceButton
@@ -252,13 +252,13 @@ const YiGwibiRouteScreen = () => {
             <div className="cinematic-copy">
               <h1 className="type-page-title cinematic-quote mb-3">선은사 불당</h1>
               <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
-                은은한 향불을 앞에 두고 간절히 기도하는 가느다란 손.{"\n"}그녀가 천천히 고개를 돌렸다. 이귀비는 과연 소문대로 아름다웠다.
+                은은한 향불 너머로 가느다란 두 손이 간절히 모여 있었다.{"\n"}그녀가 천천히 고개를 돌렸다. 이귀비는 과연 소문대로 아름다웠다.
               </p>
               <p className="type-body-sm cinematic-narrative mt-3 break-keep">
                 “황제 폐하의 명으로 귀비 마마를 모시러 왔사옵니다.”
               </p>
               <p className="type-lead cinematic-quote mt-2 break-keep whitespace-pre-line">
-                “아직 기도가 끝나지 않았으니,{"\n"}본궁은 폐하를 모실 수 없다 전하게.”
+                “아직 기도가 끝나지 않았으니,{"\n"}본궁은 폐하를 모실 수 없다고 전하라.”
               </p>
               <div className="cinematic-choices max-w-4xl">
                 <OrnateChoiceButton

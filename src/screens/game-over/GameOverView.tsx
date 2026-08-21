@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { getObjectParticle } from "@/lib/korean";
 import type { DeathInfo, GameOverResult } from "@/screens/game-over/gameOverData";
 
 interface GameOverViewProps {
@@ -20,12 +21,12 @@ const GameOverView = ({
     ? result.text
     : isNotBad
       ? [
-          `“${selectedName}”을 모셔왔으나 황제께서 원한 후궁은 아니었습니다.`,
+          `“${selectedName}”${getObjectParticle(selectedName)} 모셔 왔으나, 폐하께서 찾으시던 이는 아니었습니다.`,
           result.text,
         ].join("\n")
       : [
-          `“${selectedName}”을 모셔왔으나……`,
-          "황제께서 원하신 후궁이 아니었습니다.",
+          `“${selectedName}”${getObjectParticle(selectedName)} 모셔 왔으나……`,
+          "폐하께서 찾으시던 이는 아니었습니다.",
           result.text,
         ].join("\n");
 

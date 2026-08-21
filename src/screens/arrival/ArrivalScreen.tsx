@@ -1,4 +1,5 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { getObjectParticle } from "@/lib/korean";
 import { TRUE_ENDING_MUSIC_REQUEST_KEY } from "@/lib/sounds";
 import ConcubineVideoScreen from "@/screens/play/ConcubineVideoScreen";
 import type { Concubine } from "@/screens/play/concubines";
@@ -38,7 +39,7 @@ const ArrivalScreen = () => {
   return (
     <ConcubineVideoScreen
       concubine={concubine}
-      caption={`${concubine.name}을 모시고, 양심전으로 향한다.`}
+      caption={`${concubine.name}${getObjectParticle(concubine.name)} 모시고 양심전으로 향한다.`}
       onComplete={finish}
     />
   );

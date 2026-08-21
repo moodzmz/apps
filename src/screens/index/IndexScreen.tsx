@@ -62,10 +62,10 @@ const IndexScreen = () => {
               "작은 실수 하나가 곧 목숨을 앗아갈 수 있습니다.",
               "",
               "명부를 받들고 후궁전으로 향하는 당신.",
-              "과연 안신제(安信帝)의 마음에 드는 후궁을 골라 모셔올 수 있을 것인가?",
+              "과연 안신제(安信帝)가 마음에 둔 후궁을 찾아 모셔 올 수 있을 것인가?",
               "",
               "일곱 명의 후궁 가운데",
-              "황제의 마음에 드는 단 한 사람을 골라내십시오.",
+              "폐하께서 마음에 둔 단 한 사람을 찾아내십시오.",
             ].map((line, i) => (
               <motion.p
                 key={i}
@@ -87,7 +87,7 @@ const IndexScreen = () => {
               ready ? "cursor-pointer" : "cursor-not-allowed opacity-50"
             }`}
           >
-            {ready ? "명부를 펼치다" : "준비 중..."}
+            {ready ? "명부를 펼치다" : "준비 중……"}
           </motion.button>
         </motion.div>
       </motion.div>

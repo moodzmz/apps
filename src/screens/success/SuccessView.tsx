@@ -1,16 +1,11 @@
 import { motion } from "framer-motion";
 import trueEndingHands from "@/assets/endings/true-ending-hands.jpg";
+import { getObjectParticle } from "@/lib/korean";
 
 interface SuccessViewProps {
   selectedName: string;
   onReturnToIntro: () => void;
 }
-
-const getObjectParticle = (word: string) => {
-  const lastCharacter = word.charCodeAt(word.length - 1);
-  const hasFinalConsonant = (lastCharacter - 0xac00) % 28 !== 0;
-  return hasFinalConsonant ? "을" : "를";
-};
 
 const SuccessView = ({
   selectedName,
@@ -38,14 +33,14 @@ const SuccessView = ({
           龍心大悅
         </h1>
         <h2 className="type-section-title mb-5 text-foreground">
-          황제의 마음이 크게 기뻐하였다
+          마침내 폐하의 뜻을 이루었다
         </h2>
         <p className="type-body-sm mb-7 text-foreground/80">
           “{selectedName}”{getObjectParticle(selectedName)} 정확히 모셔왔다.
           <br />
-          황제께서는 크게 기뻐하시며
+          황제께서는 말없이 그녀의 손을 맞잡으셨다.
           <br />
-          당신에게 금 백 냥을 하사하셨다.
+          그날 밤, 당신에게 금 백 냥이 내려졌다.
         </p>
         <p className="type-page-title mb-8 text-primary text-shadow-gold">
           TRUE ENDING
