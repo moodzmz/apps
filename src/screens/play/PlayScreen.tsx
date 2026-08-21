@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import ConcubineCard from "@/screens/play/ConcubineCard";
 import ConcubineDetailScreen from "@/screens/play/ConcubineDetailScreen";
 import { concubines, Concubine } from "@/screens/play/concubines";
-import { kimGwibiEnding } from "@/screens/route/concubine-routes";
 import { playSound, SOUNDS } from "@/lib/sounds";
 
 type PlayStage = "selection" | "detail";
@@ -24,17 +23,6 @@ const PlayScreen = () => {
 
   const handleSelect = (concubine: Concubine) => {
     playSound(SOUNDS.click);
-
-    if (concubine.routeId === "kim-gwibi") {
-      navigate("/gameover", {
-        state: {
-          name: concubine.name,
-          customDeath: kimGwibiEnding,
-        },
-      });
-      return;
-    }
-
     navigate(`/route/${concubine.routeId}`);
   };
 

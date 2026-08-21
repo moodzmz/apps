@@ -1,0 +1,41 @@
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+
+interface CinematicSceneFrameProps {
+  background: ReactNode;
+  chapter: string;
+  children: ReactNode;
+  contentClassName?: string;
+}
+
+const CinematicSceneFrame = ({
+  background,
+  chapter,
+  children,
+  contentClassName = "",
+}: CinematicSceneFrameProps) => (
+  <main className="cinematic-scene">
+    <div className="cinematic-scene__background">{background}</div>
+    <div className="cinematic-scene__wash" />
+    <div className="cinematic-scene__vignette" />
+
+    <header className="cinematic-scene__header">
+      <p className="cinematic-scene__chapter">
+        <span aria-hidden="true">◇</span>
+        {chapter}
+      </p>
+      <p className="cinematic-scene__brand">綠頭牌</p>
+    </header>
+
+    <motion.section
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+      className={`cinematic-scene__content ${contentClassName}`}
+    >
+      {children}
+    </motion.section>
+  </main>
+);
+
+export default CinematicSceneFrame;

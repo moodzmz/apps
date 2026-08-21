@@ -1,10 +1,10 @@
-import img1 from "@/assets/concubine-1-changpao.png";
-import img2 from "@/assets/concubine-2-changpao.png";
-import img3 from "@/assets/concubine-3-changpao.png";
-import img4 from "@/assets/concubine-4-changpao.png";
-import img5 from "@/assets/concubine-5-changpao.png";
-import img6 from "@/assets/concubine-6-changpao.png";
-import img7 from "@/assets/concubine-7-changpao.png";
+import img1 from "@/assets/concubine-1-changpao.jpg";
+import img2 from "@/assets/concubine-2-changpao.jpg";
+import img3 from "@/assets/concubine-3-changpao.jpg";
+import img4 from "@/assets/concubine-4-changpao.jpg";
+import img5 from "@/assets/concubine-5-changpao.jpg";
+import img6 from "@/assets/concubine-6-changpao.jpg";
+import img7 from "@/assets/concubine-7-changpao.jpg";
 
 export interface Concubine {
   id: number;

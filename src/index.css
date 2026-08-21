@@ -40,7 +40,9 @@
     --imperial-cream: 45 50% 90%;
     --imperial-maroon: 0 50% 20%;
     --silver: 0 0% 75%;
-
+    --lacquer-red: 5 55% 24%;
+    --lacquer-red-deep: 3 58% 15%;
+    --antique-gold: 43 58% 68%;
   }
 }
 
@@ -158,6 +160,184 @@
   .cta-compact:disabled {
     cursor: not-allowed;
     opacity: 0.35;
+  }
+
+  .cinematic-scene {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #050606;
+  }
+
+  .cinematic-scene__background,
+  .cinematic-scene__wash,
+  .cinematic-scene__vignette {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cinematic-scene__background {
+    z-index: -3;
+  }
+
+  .cinematic-scene__background > img,
+  .cinematic-scene__background > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cinematic-scene__wash {
+    z-index: -2;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.38) 0%, transparent 28%),
+      linear-gradient(to top, rgb(4 5 5 / 0.98) 0%, rgb(4 5 5 / 0.74) 29%, transparent 68%);
+  }
+
+  .cinematic-scene__vignette {
+    z-index: -1;
+    box-shadow: inset 0 0 9rem rgb(0 0 0 / 0.62);
+    pointer-events: none;
+  }
+
+  .cinematic-scene__header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem 0;
+    color: hsl(var(--antique-gold) / 0.86);
+  }
+
+  .cinematic-scene__chapter,
+  .cinematic-scene__brand {
+    font-family: 'LXGW WenKai TC', 'Gowun Batang', serif;
+    line-height: 1.4;
+    text-shadow: 0 2px 12px rgb(0 0 0 / 0.85);
+  }
+
+  .cinematic-scene__chapter {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    letter-spacing: 0.13em;
+  }
+
+  .cinematic-scene__brand {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    letter-spacing: 0.18em;
+  }
+
+  .cinematic-scene__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100svh;
+    align-items: flex-end;
+    padding: 6rem 1.5rem max(2.25rem, env(safe-area-inset-bottom));
+  }
+
+  .cinematic-copy {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .cinematic-narrative {
+    color: hsl(var(--foreground) / 0.9);
+    text-shadow: 0 2px 14px rgb(0 0 0 / 0.95);
+  }
+
+  .cinematic-quote {
+    color: hsl(var(--antique-gold));
+    text-shadow: 0 0 18px hsl(var(--primary) / 0.18), 0 2px 12px rgb(0 0 0 / 0.9);
+  }
+
+  .cinematic-choices {
+    display: grid;
+    width: 100%;
+    max-width: 62rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.75rem 1rem;
+    margin: 1.75rem auto 0;
+  }
+
+  .cinematic-choice {
+    position: relative;
+    display: grid;
+    min-height: 3.25rem;
+    grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid hsl(var(--antique-gold) / 0.7);
+    color: hsl(var(--foreground));
+    background:
+      linear-gradient(90deg, hsl(var(--lacquer-red-deep) / 0.96), hsl(var(--lacquer-red) / 0.94) 50%, hsl(var(--lacquer-red-deep) / 0.96));
+    box-shadow:
+      inset 0 1px hsl(var(--antique-gold) / 0.22),
+      inset 0 -1px rgb(0 0 0 / 0.45),
+      0 8px 24px rgb(0 0 0 / 0.32);
+    font-size: clamp(0.95rem, 1.7vw, 1.125rem);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.75);
+    transition: border-color 220ms ease, filter 220ms ease, transform 220ms ease;
+  }
+
+  .cinematic-choice:hover {
+    border-color: hsl(var(--antique-gold));
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  .cinematic-choice:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+
+  .cinematic-choice:disabled {
+    cursor: not-allowed;
+    filter: saturate(0.45);
+    opacity: 0.45;
+    transform: none;
+  }
+
+  .cinematic-choice__finial {
+    color: hsl(var(--antique-gold) / 0.82);
+    font-size: 0.8rem;
+  }
+
+  .cinematic-choice__label {
+    min-width: 0;
+    text-align: center;
+  }
+}
+
+@media (min-width: 640px) {
+  .cinematic-scene__header {
+    padding-inline: 2.5rem;
+  }
+
+  .cinematic-scene__content {
+    padding: 7rem 2.5rem 3.5rem;
+  }
+}
+
+@media (max-height: 720px) {
+  .cinematic-scene__content {
+    padding-bottom: 1.5rem;
+  }
+
+  .cinematic-choices {
+    margin-top: 1rem;
   }
 }
 

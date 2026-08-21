@@ -1,20 +1,20 @@
-import caning80 from "@/assets/endings/caning-80.png";
-import osmanthusTea from "@/assets/endings/osmanthus-tea.png";
-import coldPalaceLabor from "@/assets/endings/cold-palace-labor.png";
-import beheading from "@/assets/endings/beheading.png";
-import lingchi from "@/assets/endings/lingchi.png";
-import exile3000Li from "@/assets/endings/exile-3000-li.png";
-import menialLabor from "@/assets/endings/menial-labor.png";
-import whiteSilk from "@/assets/endings/white-silk.png";
-import beatenToDeath from "@/assets/endings/beaten-to-death.png";
-import palaceExpulsion from "@/assets/endings/palace-expulsion.png";
-import poisonedWine from "@/assets/endings/poisoned-wine.png";
-import prisonDeath from "@/assets/endings/prison-death.png";
-import ghostCaught from "@/assets/endings/ghost-caught.png";
-import bearAttack from "@/assets/endings/bear-attack.png";
-import emptyHanded from "@/assets/endings/empty-handed.png";
-import missionFailed from "@/assets/endings/mission-failed.png";
-import coldPalaceFury from "@/assets/endings/cold-palace-fury.png";
+import caning80 from "@/assets/endings/caning-80.jpg";
+import osmanthusTea from "@/assets/endings/osmanthus-tea.jpg";
+import coldPalaceLabor from "@/assets/endings/cold-palace-labor.jpg";
+import beheading from "@/assets/endings/beheading.jpg";
+import lingchi from "@/assets/endings/lingchi.jpg";
+import exile3000Li from "@/assets/endings/exile-3000-li.jpg";
+import menialLabor from "@/assets/endings/menial-labor.jpg";
+import whiteSilk from "@/assets/endings/white-silk.jpg";
+import beatenToDeath from "@/assets/endings/beaten-to-death.jpg";
+import palaceExpulsion from "@/assets/endings/palace-expulsion.jpg";
+import poisonedWine from "@/assets/endings/poisoned-wine.jpg";
+import prisonDeath from "@/assets/endings/prison-death.jpg";
+import ghostCaught from "@/assets/endings/ghost-caught.jpg";
+import bearAttack from "@/assets/endings/bear-attack.jpg";
+import emptyHanded from "@/assets/endings/empty-handed.jpg";
+import missionFailed from "@/assets/endings/mission-failed.jpg";
+import coldPalaceFury from "@/assets/endings/cold-palace-fury.jpg";
 
 export type DeathInfo = {
   title: string;

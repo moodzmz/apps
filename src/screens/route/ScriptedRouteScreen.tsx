@@ -3,52 +3,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Navigate, useNavigate } from "react-router-dom";
 import { playSound, SOUNDS } from "@/lib/sounds";
 import { concubines } from "@/screens/play/concubines";
+import CinematicSceneFrame from "@/screens/route/components/CinematicSceneFrame";
+import OrnateChoiceButton from "@/screens/route/components/OrnateChoiceButton";
 import type {
   ScriptedRouteAction,
   ScriptedRouteConfig,
-  ScriptedRouteScene,
 } from "@/screens/route/concubine-routes";
 
 interface ScriptedRouteScreenProps {
   route: ScriptedRouteConfig;
 }
-
-const ChoiceButton = ({
-  action,
-  onClick,
-}: {
-  action: ScriptedRouteAction;
-  onClick: () => void;
-}) => (
-  <button
-    onClick={onClick}
-    className="cta-action cta-label"
-  >
-    {action.label}
-  </button>
-);
-
-const SceneCard = ({ scene }: { scene: ScriptedRouteScene }) => (
-  <>
-    <div className="mb-8 text-left sm:mb-10">
-      {scene.overline ? (
-        <p className="type-hanzi-eyebrow mb-3 text-primary/70">
-          {scene.overline}
-        </p>
-      ) : null}
-      <p className="type-body whitespace-pre-line text-muted-foreground">
-        {scene.narrative}
-      </p>
-      {scene.quote ? (
-        <div className="mt-7 border-l-2 border-primary/55 pl-5 sm:mt-8">
-          <blockquote className="type-lead whitespace-pre-line text-foreground">
-            “{scene.quote}”
-          </blockquote>
-        </div>
-      ) : null}
-    </div>
-  </>
-);
 
 const ScriptedRouteScreen = ({ route }: ScriptedRouteScreenProps) => {
   const navigate = useNavigate();
@@ -89,50 +53,57 @@ const ScriptedRouteScreen = ({ route }: ScriptedRouteScreenProps) => {
   };
 
   return (
-    <main className="min-h-screen overflow-y-auto bg-background bg-imperial-pattern">
-      <div className="mx-auto min-h-screen max-w-2xl">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentScene.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.45 }}
-            className="flex min-h-screen w-full flex-col"
-          >
-            <section className="relative h-[48dvh] min-h-[330px] overflow-hidden sm:h-[54dvh]">
-              <img
-                src={currentScene.image}
-                alt={currentScene.imageAlt}
-                className="h-full w-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-black/25" />
-            </section>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={currentScene.id}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.58 }}
+      >
+        <CinematicSceneFrame
+          chapter="傳旨 · 교지를 전하다"
+          background={
+            <img
+              src={currentScene.image}
+              alt={currentScene.imageAlt}
+              className="object-top"
+            />
+          }
+        >
+          <div className="cinematic-copy">
+            {currentScene.overline ? (
+              <p className="type-hanzi-eyebrow mb-2 text-primary/70">
+                {currentScene.overline}
+              </p>
+            ) : null}
+            <h1 className="type-section-title cinematic-quote mb-3">
+              {route.name}
+            </h1>
+            <p className="type-body cinematic-narrative whitespace-pre-line break-keep">
+              {currentScene.narrative}
+            </p>
+            {currentScene.quote ? (
+              <blockquote className="type-lead cinematic-quote mt-3 whitespace-pre-line break-keep">
+                “{currentScene.quote}”
+              </blockquote>
+            ) : null}
 
-            <section className="relative -mt-20 flex flex-1 flex-col px-6 pb-10 sm:-mt-24 sm:px-10">
-              <div className="mx-auto flex w-full max-w-xl flex-1 flex-col">
-                <h1 className="type-hanzi-eyebrow mb-3 text-primary/75">
-                  傳旨
-                </h1>
-                <SceneCard scene={currentScene} />
-
-                <div className="mt-auto flex flex-col items-center gap-3 pt-2">
-                  {currentScene.actions
-                    .filter((action) => !action.hidden)
-                    .map((action) => (
-                      <ChoiceButton
-                        key={action.label}
-                        action={action}
-                        onClick={() => handleAction(action)}
-                      />
-                    ))}
-                </div>
-              </div>
-            </section>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </main>
+            <div className="cinematic-choices">
+              {currentScene.actions
+                .filter((action) => !action.hidden)
+                .map((action) => (
+                  <OrnateChoiceButton
+                    key={action.label}
+                    label={action.label}
+                    onClick={() => handleAction(action)}
+                  />
+                ))}
+            </div>
+          </div>
+        </CinematicSceneFrame>
+      </motion.div>
+    </AnimatePresence>
   );
 };
 

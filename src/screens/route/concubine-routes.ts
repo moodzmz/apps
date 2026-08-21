@@ -1,19 +1,11 @@
 import type { ComponentType } from "react";
 import YiGwibiRouteScreen from "@/screens/route/YiGwibiRouteScreen";
-import img1 from "@/assets/concubine-1-changpao.png";
-import img2 from "@/assets/concubine-2-changpao.png";
-import img3 from "@/assets/concubine-3-changpao.png";
-import img4 from "@/assets/concubine-4-changpao.png";
-import img5 from "@/assets/concubine-5-changpao.png";
-import img6 from "@/assets/concubine-6-changpao.png";
-import { endingImages } from "@/screens/game-over/gameOverData";
-
-export interface DeathInfo {
-  title: string;
-  chinese: string;
-  text: string;
-  image?: string;
-}
+import img1 from "@/assets/concubine-1-changpao.jpg";
+import img2 from "@/assets/concubine-2-changpao.jpg";
+import img3 from "@/assets/concubine-3-changpao.jpg";
+import img4 from "@/assets/concubine-4-changpao.jpg";
+import img5 from "@/assets/concubine-5-changpao.jpg";
+import { endingImages, type DeathInfo } from "@/screens/game-over/gameOverData";
 
 export interface RouteResult {
   type: "gameover" | "success";
@@ -53,7 +45,17 @@ interface CustomRouteConfig {
   component: ComponentType;
 }
 
-export type ConcubineRouteConfig = ScriptedRouteConfig | CustomRouteConfig;
+interface EndingRouteConfig {
+  kind: "ending";
+  routeId: string;
+  name: string;
+  result: RouteResult;
+}
+
+export type ConcubineRouteConfig =
+  | ScriptedRouteConfig
+  | CustomRouteConfig
+  | EndingRouteConfig;
 
 const returnToCourt = (name: string): RouteResult => ({
   type: "gameover",
@@ -113,7 +115,7 @@ const createShortRoute = ({
   ],
 });
 
-export const kimGwibiEnding: DeathInfo = {
+const kimGwibiEnding: DeathInfo = {
   title: "냉궁의 진노",
   chinese: "冷宮震怒",
   image: endingImages.coldPalaceFury,
@@ -194,20 +196,14 @@ export const concubineRoutes: Record<string, ConcubineRouteConfig> = {
       text: "허상재를 다그치던 순간, 줄 하나가 사납게 끊어졌습니다.\n날카로운 줄끝이 뺨을 스치고 지나가며, 공연한 소란만 궁에 남겼습니다.",
     },
   }),
-  "kim-gwibi": createShortRoute({
+  "kim-gwibi": {
+    kind: "ending",
     routeId: "kim-gwibi",
     name: "김귀비",
-    image: img6,
-    narrative:
-      "냉궁의 공기는 싸늘했고, 김귀비는 어둠 속에서도 귀비의 위엄을 놓지 않은 채 당신을 내려다보았다.\n총애와는 멀어졌어도 그녀의 자존심만은 조금도 꺾이지 않은 듯했다.",
-    quote: "폐하 어찌 빈첩에게 이럴 수 있사옵니까",
-    primaryLabel: "차갑게 예를 갖춰 교지를 전한다",
-    secondaryLabel: "폐명의 엄중함을 들먹인다",
-    customDeath: kimGwibiEnding,
-    primaryResult: {
+    result: {
       type: "gameover",
       name: "김귀비",
       customDeath: kimGwibiEnding,
     },
-  }),
+  },
 };
