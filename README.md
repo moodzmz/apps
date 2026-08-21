@@ -1,73 +1,31 @@
-# Welcome to your Lovable project
+# 녹두패: 운명의 명부
 
-## Project info
+청나라풍 궁중 선택형 웹게임입니다. 플레이어는 신참 내시가 되어 후궁들 사이에서 황제가 원하는 인물을 가려내고, 각 후궁별 루트를 진행하게 됩니다.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## 실행
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## 폴더 구조
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+프로젝트는 화면 기준으로 정리되어 있습니다.
 
-**Use GitHub Codespaces**
+```text
+src/
+  assets/      이미지 리소스
+  lib/         공용 사운드 유틸
+  screens/     화면별 코드
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+각 화면 폴더 안에는 그 화면에서만 쓰는 컴포넌트와 데이터가 함께 들어 있습니다.
 
-## What technologies are used for this project?
+## 주요 화면
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- `src/screens/index` : 시작 화면
+- `src/screens/play` : 후궁 선택 화면
+- `src/screens/route` : 후궁별 루트 진행 화면
+- `src/screens/game-over` : 실패 화면
+- `src/screens/success` : 성공 화면
