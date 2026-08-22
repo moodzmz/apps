@@ -82,6 +82,8 @@ export const copy = {
       narrative: "선은사의 처마가 나무 사이로 어렴풋이 보이기 시작했다.\n그때였다. 숲에서 거대한 곰 한 마리가 뛰쳐나왔다.",
       escapeButton: "뒤돌아 도망친다",
       feedButton: "품속의 고기만두를 던진다",
+      aftermath: "곰은 고기만두를 낚아채 물고 숲속으로 사라졌다.\n당신은 가쁜 숨을 고른 뒤 다시 선은사로 향했다.",
+      continueButton: "선은사로 향한다",
     },
     temple: {
       chapter: "第三幕 · 선은사 불당",
