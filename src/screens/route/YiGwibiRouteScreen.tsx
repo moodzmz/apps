@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import bearImg from "@/assets/bear.jpg";
 import emperorLetterImg from "@/assets/emperor-letter.jpg";
 import ghostImg from "@/assets/ghost.jpg";
+import bearWinVideo from "@/assets/routes/bear-win.mp4";
 import ghostWinVideo from "@/assets/routes/ghost-win.mp4";
 import templeImg from "@/assets/temple.jpg";
 import templePrayerVideo from "@/assets/temple-prayer.mp4";
@@ -26,6 +27,7 @@ const YiGwibiRouteScreen = () => {
   const navigate = useNavigate();
   const [step, setStep] = useState<YiGwibiStep>("ghost");
   const [showGhostAftermath, setShowGhostAftermath] = useState(false);
+  const [showBearAftermath, setShowBearAftermath] = useState(false);
   const [revealedBeatCount, setRevealedBeatCount] = useState(0);
   const chatLogRef = useRef<HTMLDivElement>(null);
   const {
@@ -224,25 +226,97 @@ const YiGwibiRouteScreen = () => {
         {step === "bear" ? (
           <CinematicSceneFrame
             chapter={copy.yiGwibi.bear.chapter}
-            background={<img src={bearImg} alt={copy.yiGwibi.bear.imageAlt} />}
+            background={
+              <AnimatePresence initial={false}>
+                {showBearAftermath ? (
+                  <motion.video
+                    key="bear-win"
+                    src={bearWinVideo}
+                    poster={bearImg}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={copy.yiGwibi.bear.imageAlt}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="absolute inset-0"
+                  />
+                ) : (
+                  <motion.img
+                    key="bear-encounter"
+                    src={bearImg}
+                    alt={copy.yiGwibi.bear.imageAlt}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="absolute inset-0"
+                  />
+                )}
+              </AnimatePresence>
+            }
             actions={
-              <div className="cinematic-choices max-w-4xl">
-                <OrnateChoiceButton
-                  label={copy.yiGwibi.bear.escapeButton}
-                  onClick={() => handleDeath("bearRun")}
-                />
-                <OrnateChoiceButton
-                  label={copy.yiGwibi.bear.feedButton}
-                  onClick={() => advanceTo("temple")}
-                />
-              </div>
+              <AnimatePresence mode="wait" initial={false}>
+                {!showBearAftermath ? (
+                  <motion.div
+                    key="bear-actions"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="cinematic-choices max-w-4xl"
+                  >
+                    <OrnateChoiceButton
+                      label={copy.yiGwibi.bear.escapeButton}
+                      onClick={() => handleDeath("bearRun")}
+                    />
+                    <OrnateChoiceButton
+                      label={copy.yiGwibi.bear.feedButton}
+                      onClick={() => {
+                        playSound(SOUNDS.click);
+                        setShowBearAftermath(true);
+                      }}
+                    />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="bear-aftermath-action"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="cinematic-choices max-w-md"
+                  >
+                    <OrnateChoiceButton
+                      label={copy.yiGwibi.bear.continueButton}
+                      onClick={() => advanceTo("temple")}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             }
           >
             <div className="cinematic-copy">
-              <h1 className="type-page-title cinematic-quote mb-3">{copy.yiGwibi.bear.title}</h1>
-              <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
-                {copy.yiGwibi.bear.narrative}
-              </p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={showBearAftermath ? "bear-aftermath" : "bear-encounter"}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.48 }}
+                >
+                  <h1 className="type-page-title cinematic-quote mb-3">
+                    {copy.yiGwibi.bear.title}
+                  </h1>
+                  <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
+                    {showBearAftermath
+                      ? copy.yiGwibi.bear.aftermath
+                      : copy.yiGwibi.bear.narrative}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </CinematicSceneFrame>
         ) : null}
