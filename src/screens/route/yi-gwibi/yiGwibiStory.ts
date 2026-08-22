@@ -74,7 +74,7 @@ export const letterBeats: LetterBeat[] = [
       { speaker: "system", text: "당신은 말없이 고개를 끄덕였다." },
       {
         speaker: "concubine",
-        text: "좋다. 본궁이 가겠네.\n기도를 마치지 못한 허물은 훗날 본궁이 감당하겠다.\n폐하를 뵈러 가야지.",
+        text: "좋다. 본궁이 가겠네.\n기도를 마치지 못하였으나, 이 또한 훗날 본궁이 감당하겠다.\n폐하를 뵈러 가야지.",
       },
     ],
   },
