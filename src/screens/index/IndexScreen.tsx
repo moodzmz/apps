@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { playSound, preloadSounds, SOUNDS } from "@/lib/sounds";
 import { concubines } from "@/screens/play/concubines";
+import { copy } from "@/content/copy";
 
 const preloadImages = (): Promise<void[]> => {
   return Promise.all(
@@ -48,25 +49,14 @@ const IndexScreen = () => {
           className="max-w-xl text-center"
         >
           <h1 className="type-hanzi-hero mb-3 text-primary text-shadow-gold">
-            綠頭牌
+            {copy.intro.title}
           </h1>
           <h2 className="type-section-title mb-1 text-foreground">
-            ≪녹두패:운명의 명부≫
+            {copy.intro.subtitle}
           </h2>
           <div className="mx-auto my-4 h-px w-16 bg-primary/40 sm:my-6 sm:w-24" />
           <div className="type-body-sm mb-6 space-y-1.5 px-2 text-muted-foreground sm:mb-8">
-            {[
-              "당신은 오늘 처음 황궁에 든 신참 내관.",
-              "",
-              "숨소리조차 조심해야 하는 이 궁에서,",
-              "작은 실수 하나가 곧 목숨을 앗아갈 수 있습니다.",
-              "",
-              "명부를 받들고 후궁전으로 향하는 당신.",
-              "과연 안신제(安信帝)가 마음에 둔 후궁을 찾아 모셔 올 수 있을 것인가?",
-              "",
-              "일곱 명의 후궁 가운데",
-              "폐하께서 마음에 둔 단 한 사람을 찾아내십시오.",
-            ].map((line, i) => (
+            {copy.intro.lines.map((line, i) => (
               <motion.p
                 key={i}
                 initial={{ opacity: 0, y: 6 }}
@@ -87,7 +77,7 @@ const IndexScreen = () => {
               ready ? "cursor-pointer" : "cursor-not-allowed opacity-50"
             }`}
           >
-            {ready ? "명부를 펼치다" : "준비 중……"}
+            {ready ? copy.intro.readyButton : copy.intro.loadingButton}
           </motion.button>
         </motion.div>
       </motion.div>

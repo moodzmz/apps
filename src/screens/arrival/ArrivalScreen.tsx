@@ -4,6 +4,7 @@ import { TRUE_ENDING_MUSIC_REQUEST_KEY } from "@/lib/sounds";
 import ConcubineVideoScreen from "@/screens/play/ConcubineVideoScreen";
 import type { Concubine } from "@/screens/play/concubines";
 import type { RouteResult } from "@/screens/route/concubine-routes";
+import { copy } from "@/content/copy";
 
 interface ArrivalState {
   concubine?: Concubine;
@@ -39,7 +40,10 @@ const ArrivalScreen = () => {
   return (
     <ConcubineVideoScreen
       concubine={concubine}
-      caption={`${concubine.name}${getObjectParticle(concubine.name)} 모시고 양심전으로 향한다.`}
+      caption={copy.video.arrivalCaption(
+        concubine.name,
+        getObjectParticle(concubine.name),
+      )}
       onComplete={finish}
     />
   );

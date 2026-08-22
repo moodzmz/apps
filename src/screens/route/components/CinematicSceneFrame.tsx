@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { copy } from "@/content/copy";
 
 interface CinematicSceneFrameProps {
   background: ReactNode;
@@ -26,7 +27,7 @@ const CinematicSceneFrame = ({
         <span aria-hidden="true">◇</span>
         {chapter}
       </p>
-      <p className="cinematic-scene__brand">綠頭牌</p>
+      <p className="cinematic-scene__brand">{copy.brand}</p>
     </header>
 
     <motion.section

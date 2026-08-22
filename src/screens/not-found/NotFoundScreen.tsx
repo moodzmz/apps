@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { copy } from "@/content/copy";
 
 const NotFoundScreen = () => {
   return (
@@ -7,15 +8,15 @@ const NotFoundScreen = () => {
       <h1 className="type-hanzi-display mt-8 text-primary/80 text-shadow-gold">
         迷路
       </h1>
-      <h2 className="type-section-title mt-5 text-foreground">길을 잃었습니다</h2>
+      <h2 className="type-section-title mt-5 text-foreground">{copy.notFound.title}</h2>
       <p className="type-body mt-4 text-muted-foreground">
-        이 길 끝에는 찾으시는 전각이 없습니다.
+        {copy.notFound.description}
       </p>
       <Link
         to="/play"
         className="cta-action cta-label mt-10"
       >
-        명부로 돌아가기
+        {copy.notFound.returnButton}
       </Link>
       <div className="mt-8 h-20 w-px bg-gradient-to-t from-transparent to-primary/55" />
     </main>

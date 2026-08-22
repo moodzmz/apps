@@ -13,6 +13,7 @@ import CinematicSceneFrame from "@/screens/route/components/CinematicSceneFrame"
 import OrnateChoiceButton from "@/screens/route/components/OrnateChoiceButton";
 import ChatBubble from "@/screens/route/yi-gwibi/ChatBubble";
 import useTypewriterChat from "@/screens/route/yi-gwibi/useTypewriterChat";
+import { copy } from "@/content/copy";
 import {
   adventureDeaths,
   letterBeats,
@@ -63,7 +64,7 @@ const YiGwibiRouteScreen = () => {
     playSound(SOUNDS.gameover);
     navigate("/gameover", {
       state: {
-        name: "이귀비",
+        name: copy.yiGwibi.name,
         customDeath: adventureDeaths[deathKey],
       },
     });
@@ -79,7 +80,7 @@ const YiGwibiRouteScreen = () => {
     navigate("/arrival", {
       state: {
         concubine: yiGwibi,
-        result: { type: "success", name: "이귀비" },
+        result: { type: "success", name: copy.yiGwibi.name },
       },
     });
   };
@@ -109,7 +110,7 @@ const YiGwibiRouteScreen = () => {
       >
         {step === "ghost" ? (
           <CinematicSceneFrame
-            chapter="第一幕 · 산길의 원혼"
+            chapter={copy.yiGwibi.ghost.chapter}
             background={
               <AnimatePresence initial={false}>
                 {showGhostAftermath ? (
@@ -131,7 +132,7 @@ const YiGwibiRouteScreen = () => {
                   <motion.img
                     key="ghost-encounter"
                     src={ghostImg}
-                    alt="어둑한 산길에 나타난 원혼"
+                    alt={copy.yiGwibi.ghost.imageAlt}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -152,11 +153,11 @@ const YiGwibiRouteScreen = () => {
                     className="cinematic-choices max-w-4xl"
                   >
                     <OrnateChoiceButton
-                      label="뒤돌아 도망친다"
+                      label={copy.yiGwibi.ghost.escapeButton}
                       onClick={() => handleDeath("ghostRun")}
                     />
                     <OrnateChoiceButton
-                      label="누구냐 묻는다"
+                      label={copy.yiGwibi.ghost.askButton}
                       onClick={() => {
                         playSound(SOUNDS.click);
                         setShowGhostAftermath(true);
@@ -172,7 +173,7 @@ const YiGwibiRouteScreen = () => {
                     className="cinematic-choices max-w-md"
                   >
                     <OrnateChoiceButton
-                      label="발길을 서두른다"
+                      label={copy.yiGwibi.ghost.continueButton}
                       onClick={() => advanceTo("bear")}
                     />
                   </motion.div>
@@ -190,12 +191,12 @@ const YiGwibiRouteScreen = () => {
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.48 }}
                   >
-                    <h1 className="type-page-title cinematic-quote mb-3">원혼</h1>
+                    <h1 className="type-page-title cinematic-quote mb-3">{copy.yiGwibi.ghost.title}</h1>
                     <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
-                      불당으로 향하는 어둑한 산길.{"\n"}홀연, 앞길에 하얀 형체가 나타났다.
+                      {copy.yiGwibi.ghost.encounter}
                     </p>
                     <p className="type-section-title cinematic-quote mt-3 break-keep">
-                      “억울하다…… 억울하다……”
+                      {copy.yiGwibi.ghost.encounterQuote}
                     </p>
                   </motion.div>
                 ) : (
@@ -206,12 +207,12 @@ const YiGwibiRouteScreen = () => {
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.52 }}
                   >
-                    <h1 className="type-page-title cinematic-quote mb-3">원혼</h1>
+                    <h1 className="type-page-title cinematic-quote mb-3">{copy.yiGwibi.ghost.title}</h1>
                     <p className="type-lead cinematic-quote break-keep whitespace-pre-line">
-                      “소인은 불당으로 향하는 길이옵니다.{"\n"}당신의 천도를 빌어 드리겠소.”
+                      {copy.yiGwibi.ghost.aftermathQuote}
                     </p>
                     <p className="type-body cinematic-narrative mt-3 break-keep whitespace-pre-line">
-                      혼백은 희미하게 미소 짓더니 천천히 사라졌다.{"\n"}그녀가 서 있던 자리에는 고기만두 하나가 놓여 있었다.{"\n"}당신은 그것을 품에 넣고 다시 길을 재촉했다.
+                      {copy.yiGwibi.ghost.aftermath}
                     </p>
                   </motion.div>
                 )}
@@ -222,25 +223,25 @@ const YiGwibiRouteScreen = () => {
 
         {step === "bear" ? (
           <CinematicSceneFrame
-            chapter="第二幕 · 산중의 짐승"
-            background={<img src={bearImg} alt="산길을 막아선 거대한 곰" />}
+            chapter={copy.yiGwibi.bear.chapter}
+            background={<img src={bearImg} alt={copy.yiGwibi.bear.imageAlt} />}
             actions={
               <div className="cinematic-choices max-w-4xl">
                 <OrnateChoiceButton
-                  label="뒤돌아 도망친다"
+                  label={copy.yiGwibi.bear.escapeButton}
                   onClick={() => handleDeath("bearRun")}
                 />
                 <OrnateChoiceButton
-                  label="품속의 고기만두를 던진다"
+                  label={copy.yiGwibi.bear.feedButton}
                   onClick={() => advanceTo("temple")}
                 />
               </div>
             }
           >
             <div className="cinematic-copy">
-              <h1 className="type-page-title cinematic-quote mb-3">곰</h1>
+              <h1 className="type-page-title cinematic-quote mb-3">{copy.yiGwibi.bear.title}</h1>
               <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
-                선은사의 처마가 나무 사이로 어렴풋이 보이기 시작했다.{"\n"}그때였다. 숲에서 거대한 곰 한 마리가 뛰쳐나왔다.
+                {copy.yiGwibi.bear.narrative}
               </p>
             </div>
           </CinematicSceneFrame>
@@ -248,7 +249,7 @@ const YiGwibiRouteScreen = () => {
 
         {step === "temple" ? (
           <CinematicSceneFrame
-            chapter="第三幕 · 선은사 불당"
+            chapter={copy.yiGwibi.temple.chapter}
             background={
               <>
                 <img
@@ -264,7 +265,7 @@ const YiGwibiRouteScreen = () => {
                   loop
                   playsInline
                   preload="metadata"
-                  aria-label="선은사 불당에서 기도하는 이귀비"
+                  aria-label={copy.yiGwibi.temple.imageAlt}
                   className="absolute inset-0 object-cover"
                 />
               </>
@@ -272,26 +273,26 @@ const YiGwibiRouteScreen = () => {
             actions={
               <div className="cinematic-choices max-w-4xl">
                 <OrnateChoiceButton
-                  label="황제의 서신을 내민다"
+                  label={copy.yiGwibi.temple.letterButton}
                   onClick={() => advanceTo("letter")}
                 />
                 <OrnateChoiceButton
-                  label="빈손으로 되돌아간다"
+                  label={copy.yiGwibi.temple.returnButton}
                   onClick={() => handleDeath("templeReturn")}
                 />
               </div>
             }
           >
             <div className="cinematic-copy">
-              <h1 className="type-page-title cinematic-quote mb-3">선은사 불당</h1>
+              <h1 className="type-page-title cinematic-quote mb-3">{copy.yiGwibi.temple.title}</h1>
               <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
-                은은한 향불 너머로 가느다란 두 손이 간절히 모여 있었다.{"\n"}그녀가 천천히 고개를 돌렸다. 이귀비는 과연 소문대로 아름다웠다.
+                {copy.yiGwibi.temple.narrative}
               </p>
               <p className="type-body-sm cinematic-narrative mt-3 break-keep">
-                “황제 폐하의 명으로 귀비 마마를 모시러 왔사옵니다.”
+                {copy.yiGwibi.temple.address}
               </p>
               <p className="type-lead cinematic-quote mt-2 break-keep whitespace-pre-line">
-                “아직 기도가 끝나지 않았으니,{"\n"}본궁은 폐하를 모실 수 없다고 전하라.”
+                {copy.yiGwibi.temple.refusal}
               </p>
             </div>
           </CinematicSceneFrame>
@@ -316,9 +317,9 @@ const YiGwibiRouteScreen = () => {
               className="mx-auto flex h-full w-full max-w-3xl flex-col px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-6 sm:pt-7"
             >
               <header className="shrink-0 border-b border-primary/20 pb-4 text-center">
-                <p className="type-hanzi-eyebrow text-primary/55">第四幕 · 御書</p>
+                <p className="type-hanzi-eyebrow text-primary/55">{copy.yiGwibi.letter.chapter}</p>
                 <h1 className="type-section-title cinematic-quote mt-2">
-                  황제의 진심
+                  {copy.yiGwibi.letter.title}
                 </h1>
               </header>
 
@@ -356,7 +357,7 @@ const YiGwibiRouteScreen = () => {
                     label={
                       currentLetterBeat
                         ? currentLetterBeat.action
-                        : "이귀비를 모시고 돌아간다"
+                        : copy.yiGwibi.letter.finalButton
                     }
                     onClick={
                       currentLetterBeat ? handleAdvanceLetterBeat : handleSuccess

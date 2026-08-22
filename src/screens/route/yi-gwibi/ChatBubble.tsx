@@ -1,5 +1,6 @@
 import concubine7 from "@/assets/concubine-7-changpao.jpg";
 import type { ChatEntry } from "@/screens/route/yi-gwibi/yiGwibiStory";
+import { copy } from "@/content/copy";
 
 interface ChatBubbleProps {
   entry: ChatEntry;
@@ -32,13 +33,13 @@ const ChatBubble = ({ entry, text = entry.text }: ChatBubbleProps) => {
       <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-primary/45 bg-black/40 shadow-[0_0_0_3px_rgba(201,162,39,0.08)] sm:h-12 sm:w-12">
         <img
           src={concubine7}
-          alt="이귀비"
+          alt={copy.yiGwibi.name}
           className="h-full w-full object-cover object-top"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background/35 to-transparent" />
       </div>
       <div className="max-w-[85%] pt-0.5 [text-shadow:0_2px_10px_rgb(0_0_0/0.95)]">
-        <p className="type-hanzi-eyebrow mb-1 text-primary/65">李貴妃</p>
+        <p className="type-hanzi-eyebrow mb-1 text-primary/65">{copy.yiGwibi.letter.speaker}</p>
         <p className="type-body whitespace-pre-line text-foreground">{text}</p>
       </div>
     </div>

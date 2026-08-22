@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import trueEndingHands from "@/assets/endings/true-ending-hands.jpg";
 import { getObjectParticle } from "@/lib/korean";
+import { copy } from "@/content/copy";
 
 interface SuccessViewProps {
   selectedName: string;
@@ -34,14 +35,14 @@ const SuccessView = ({
             龍心大悅
           </h1>
           <h2 className="type-section-title mb-5 text-foreground">
-            마침내 폐하의 뜻을 이루었다
+          {copy.endings.trueTitle}
           </h2>
           <p className="type-body-sm mb-7 text-foreground/80">
-            “{selectedName}”{getObjectParticle(selectedName)} 정확히 모셔왔다.
+            “{selectedName}”{getObjectParticle(selectedName)} {copy.endings.trueLines[0]}
             <br />
-            황제께서는 말없이 그녀의 손을 맞잡으셨다.
+            {copy.endings.trueLines[1]}
             <br />
-            그날 밤, 당신에게 금 백 냥이 내려졌다.
+            {copy.endings.trueLines[2]}
           </p>
           <p className="type-page-title text-primary text-shadow-gold">
             TRUE ENDING
@@ -54,7 +55,7 @@ const SuccessView = ({
             onClick={onReturnToIntro}
             className="cta-action cta-label max-w-none"
           >
-            다시 선택하기
+            {copy.endings.chooseAgainButton}
           </button>
         </div>
       </footer>

@@ -6,6 +6,7 @@ import ConcubineCard from "@/screens/play/ConcubineCard";
 import ConcubineDetailScreen from "@/screens/play/ConcubineDetailScreen";
 import { concubines, Concubine } from "@/screens/play/concubines";
 import { playSound, SOUNDS } from "@/lib/sounds";
+import { copy } from "@/content/copy";
 
 type PlayStage = "selection" | "detail";
 
@@ -94,10 +95,10 @@ const PlayScreen = () => {
             animate={{ y: 0, opacity: 1 }}
             className="type-page-title mb-2 text-primary text-shadow-gold"
           >
-            황제가 원하는 후궁은?
+            {copy.play.title}
           </motion.h1>
           <p className="type-body-sm text-muted-foreground">
-            폐하께서 마음에 둔 이는 누구일꼬……
+            {copy.play.subtitle}
           </p>
         </header>
 
@@ -137,14 +138,14 @@ const PlayScreen = () => {
           </div>
         </div>
 
-        <nav aria-label="후궁 목록 이동" className="flex shrink-0 items-center justify-center gap-3 px-4 pt-4 sm:pt-5">
+        <nav aria-label={copy.play.navigationLabel} className="flex shrink-0 items-center justify-center gap-3 px-4 pt-4 sm:pt-5">
           <button
             type="button"
             onClick={handlePrev}
             disabled={!canScrollPrev}
             className="cta-compact cta-label min-w-[88px]"
           >
-            이전
+            {copy.play.previousButton}
           </button>
 
           <div className="flex items-center gap-2">
@@ -153,7 +154,7 @@ const PlayScreen = () => {
                 key={concubine.id}
                 type="button"
                 onClick={() => emblaApi?.scrollTo(i)}
-                aria-label={`${concubine.name} 보기`}
+                aria-label={copy.play.viewConcubine(concubine.name)}
                 className={`h-2.5 rounded-full transition-all ${
                   selectedIndex === i
                     ? "w-8 bg-primary"
@@ -169,7 +170,7 @@ const PlayScreen = () => {
             disabled={!canScrollNext}
             className="cta-compact cta-label min-w-[88px]"
           >
-            다음
+            {copy.play.nextButton}
           </button>
         </nav>
 

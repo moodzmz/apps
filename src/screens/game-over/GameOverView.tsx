@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { getObjectParticle } from "@/lib/korean";
 import type { DeathInfo, GameOverResult } from "@/screens/game-over/gameOverData";
+import { copy } from "@/content/copy";
 
 interface GameOverViewProps {
   result: GameOverResult;
@@ -21,12 +22,18 @@ const GameOverView = ({
     ? result.text
     : isNotBad
       ? [
-          `“${selectedName}”${getObjectParticle(selectedName)} 모셔 왔으나, 폐하께서 찾으시던 이는 아니었습니다.`,
+          copy.endings.wrongResult(
+            selectedName,
+            getObjectParticle(selectedName),
+          ),
           result.text,
         ].join("\n")
       : [
-          `“${selectedName}”${getObjectParticle(selectedName)} 모셔 왔으나……`,
-          "폐하께서 찾으시던 이는 아니었습니다.",
+          copy.endings.failedResult(
+            selectedName,
+            getObjectParticle(selectedName),
+          ),
+          copy.endings.failedResultSecondLine,
           result.text,
         ].join("\n");
 
@@ -91,7 +98,7 @@ const GameOverView = ({
             onClick={onReturnToIntro}
             className="cta-action cta-label max-w-none"
           >
-            처음으로 돌아가기
+            {copy.endings.returnToIntroButton}
           </button>
         </div>
       </footer>

@@ -9,6 +9,7 @@ import type {
   ScriptedRouteAction,
   ScriptedRouteConfig,
 } from "@/screens/route/concubine-routes";
+import { copy } from "@/content/copy";
 
 interface ScriptedRouteScreenProps {
   route: ScriptedRouteConfig;
@@ -62,7 +63,7 @@ const ScriptedRouteScreen = ({ route }: ScriptedRouteScreenProps) => {
         transition={{ duration: 0.58 }}
       >
         <CinematicSceneFrame
-          chapter="傳旨 · 교지를 전하다"
+          chapter={copy.routes.chapter}
           background={
             currentScene.video ? (
               <>
@@ -79,7 +80,7 @@ const ScriptedRouteScreen = ({ route }: ScriptedRouteScreenProps) => {
                   loop
                   playsInline
                   preload="metadata"
-                  aria-label={`${currentScene.imageAlt}의 처소`}
+                  aria-label={copy.routes.actionAriaLabel(currentScene.imageAlt)}
                   className="absolute inset-0 object-cover sm:object-contain"
                 />
               </>

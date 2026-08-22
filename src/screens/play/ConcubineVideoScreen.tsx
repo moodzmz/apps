@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import type { Concubine } from "@/screens/play/concubines";
+import { copy } from "@/content/copy";
 
 interface ConcubineVideoScreenProps {
   concubine: Concubine;
@@ -86,7 +87,7 @@ const ConcubineVideoScreen = ({
           transition={{ delay: 0.8 }}
           className="type-hanzi-eyebrow mt-3 text-primary/80"
         >
-          宮門深處
+          {copy.video.chapter}
         </motion.h2>
       </div>
       <button
@@ -94,7 +95,7 @@ const ConcubineVideoScreen = ({
         onClick={complete}
         className="cta-label absolute bottom-7 right-6 text-sm text-foreground/65 transition-colors hover:text-primary sm:right-10"
       >
-        발길을 재촉한다
+        {copy.video.skipButton}
       </button>
     </motion.main>
   );

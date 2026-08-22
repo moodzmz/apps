@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import type { Concubine } from "@/screens/play/concubines";
+import { copy } from "@/content/copy";
 
 interface ConcubineDetailScreenProps {
   concubine: Concubine;
@@ -23,7 +24,7 @@ const ConcubineDetailScreen = ({
       onClick={onBack}
       className="cta-compact cta-label fixed left-4 top-5 z-20 bg-background/75 backdrop-blur-sm sm:left-8 sm:top-7"
     >
-      돌아가기
+      {copy.detail.backButton}
     </button>
 
     <div className="ui-canvas-scroll mx-auto flex w-full max-w-2xl flex-1 flex-col">
@@ -50,7 +51,7 @@ const ConcubineDetailScreen = ({
           transition={{ delay: 0.12 }}
           className="mx-auto flex w-full max-w-xl flex-1 flex-col"
         >
-          <p className="type-hanzi-eyebrow text-primary/80">後宮</p>
+          <p className="type-hanzi-eyebrow text-primary/80">{copy.detail.eyebrow}</p>
           <h1 className="type-page-title mt-2 text-primary text-shadow-gold">
             {concubine.name}
           </h1>
@@ -72,7 +73,7 @@ const ConcubineDetailScreen = ({
           onClick={onChoose}
           className="cta-action cta-label max-w-none"
         >
-          이 후궁을 모신다
+          {copy.detail.chooseButton}
         </button>
       </div>
     </footer>
