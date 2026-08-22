@@ -34,7 +34,7 @@ const GameOverView = ({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-50 overflow-hidden bg-background"
+      className="ui-viewport-canvas fixed inset-0 z-50 flex flex-col bg-background"
     >
       {result.video ? (
         <video
@@ -62,35 +62,39 @@ const GameOverView = ({
             : "bg-imperial-pattern"
         }`}
       />
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.18, duration: 0.55 }}
-        className={`relative mx-auto flex min-h-full w-full max-w-2xl flex-col justify-end px-7 pb-12 pt-24 text-center sm:px-12 sm:pb-16 ${
-          hasEndingMedia ? "" : "bg-card/80"
-        }`}
-      >
-        <h1 className="type-hanzi-display mb-3 text-accent sm:mb-4">
-          {result.chinese}
-        </h1>
-        <h2 className="type-section-title mb-2 text-foreground">
-          {result.title}
-        </h2>
-        <p className="type-body-sm mb-5 whitespace-pre-line text-foreground/80 sm:mb-7">
-          {endingText}
-        </p>
-        {!isNotBad ? (
-          <p className="type-page-title mb-7 text-accent sm:mb-9">
-            GAME OVER
-          </p>
-        ) : null}
-        <button
-          onClick={onReturnToIntro}
-          className="cta-action cta-label max-w-none"
+      <div className="ui-canvas-scroll relative z-10 flex-1">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.18, duration: 0.55 }}
+          className={`mx-auto flex min-h-full w-full max-w-2xl flex-col justify-end px-7 pb-4 pt-24 text-center sm:px-12 sm:pb-6 ${
+            hasEndingMedia ? "" : "bg-card/80"
+          }`}
         >
-          처음으로 돌아가기
-        </button>
-      </motion.div>
+          <h1 className="type-hanzi-display mb-3 text-accent sm:mb-4">
+            {result.chinese}
+          </h1>
+          <h2 className="type-section-title mb-2 text-foreground">
+            {result.title}
+          </h2>
+          <p className="type-body-sm mb-5 whitespace-pre-line text-foreground/80 sm:mb-7">
+            {endingText}
+          </p>
+          {!isNotBad ? (
+            <p className="type-page-title text-accent">GAME OVER</p>
+          ) : null}
+        </motion.div>
+      </div>
+      <footer className="ui-canvas-action w-full">
+        <div className="mx-auto max-w-xl">
+          <button
+            onClick={onReturnToIntro}
+            className="cta-action cta-label max-w-none"
+          >
+            처음으로 돌아가기
+          </button>
+        </div>
+      </footer>
     </motion.div>
   );
 };

@@ -80,7 +80,7 @@ const PlayScreen = () => {
   }
 
   return (
-    <main className="relative flex h-[100svh] flex-col overflow-hidden bg-background bg-imperial-pattern">
+    <main className="ui-viewport-canvas relative flex flex-col bg-background bg-imperial-pattern">
       <div className="h-1 w-full shrink-0 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
       <motion.div

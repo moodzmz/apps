@@ -16,7 +16,7 @@ const ConcubineDetailScreen = ({
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     exit={{ opacity: 0 }}
-    className="fixed inset-0 z-30 overflow-y-auto bg-background bg-imperial-pattern"
+    className="ui-viewport-canvas fixed inset-0 z-30 flex flex-col bg-background bg-imperial-pattern"
   >
     <button
       type="button"
@@ -26,7 +26,7 @@ const ConcubineDetailScreen = ({
       돌아가기
     </button>
 
-    <div className="mx-auto flex min-h-screen max-w-2xl flex-col">
+    <div className="ui-canvas-scroll mx-auto flex w-full max-w-2xl flex-1 flex-col">
       <section className="relative h-[48dvh] min-h-[330px] overflow-hidden sm:h-[54dvh]">
         <img
           src={concubine.image}
@@ -43,7 +43,7 @@ const ConcubineDetailScreen = ({
         )}
       </section>
 
-      <section className="relative -mt-20 flex flex-1 flex-col px-6 pb-10 sm:-mt-24 sm:px-10">
+      <section className="relative -mt-20 flex flex-1 flex-col px-6 pb-8 sm:-mt-24 sm:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -62,18 +62,20 @@ const ConcubineDetailScreen = ({
             {concubine.description}
           </p>
 
-          <div className="mt-auto pt-10">
-            <button
-              type="button"
-              onClick={onChoose}
-              className="cta-action cta-label max-w-none"
-            >
-              이 후궁을 모신다
-            </button>
-          </div>
         </motion.div>
       </section>
     </div>
+    <footer className="ui-canvas-action w-full">
+      <div className="mx-auto max-w-xl">
+        <button
+          type="button"
+          onClick={onChoose}
+          className="cta-action cta-label max-w-none"
+        >
+          이 후궁을 모신다
+        </button>
+      </div>
+    </footer>
   </motion.main>
 );
 

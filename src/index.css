@@ -70,6 +70,26 @@
 }
 
 @layer components {
+  .ui-viewport-canvas {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ui-canvas-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .ui-canvas-action {
+    position: relative;
+    z-index: 10;
+    flex: none;
+    padding: 0.75rem 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+
   .type-hanzi-hero,
   .type-hanzi-display {
     font-family: var(--font-hanzi);
@@ -166,7 +186,11 @@
   .cinematic-scene {
     position: relative;
     isolation: isolate;
-    min-height: 100svh;
+    display: flex;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    flex-direction: column;
     overflow: hidden;
     background: #050606;
   }
@@ -240,9 +264,23 @@
     position: relative;
     z-index: 1;
     display: flex;
-    min-height: 100svh;
+    min-height: 0;
+    flex: 1 1 0%;
     align-items: flex-end;
-    padding: 6rem 1.5rem max(2.25rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 6rem 1.5rem 1.25rem;
+  }
+
+  .cinematic-scene__actions {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    padding: 0 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .cinematic-scene__actions .cinematic-choices {
+    margin-top: 0;
   }
 
   .cinematic-copy {
@@ -328,13 +366,19 @@
   }
 
   .cinematic-scene__content {
-    padding: 7rem 2.5rem 3.5rem;
+    padding: 7rem 2.5rem 1.5rem;
+  }
+
+  .cinematic-scene__actions {
+    padding-inline: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 }
 
 @media (max-height: 720px) {
   .cinematic-scene__content {
-    padding-bottom: 1.5rem;
+    padding-top: 5rem;
+    padding-bottom: 0.875rem;
   }
 
   .cinematic-choices {

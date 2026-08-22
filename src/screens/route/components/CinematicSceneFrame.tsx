@@ -5,6 +5,7 @@ interface CinematicSceneFrameProps {
   background: ReactNode;
   chapter: string;
   children: ReactNode;
+  actions?: ReactNode;
   contentClassName?: string;
 }
 
@@ -12,6 +13,7 @@ const CinematicSceneFrame = ({
   background,
   chapter,
   children,
+  actions,
   contentClassName = "",
 }: CinematicSceneFrameProps) => (
   <main className="cinematic-scene">
@@ -35,6 +37,7 @@ const CinematicSceneFrame = ({
     >
       {children}
     </motion.section>
+    {actions ? <footer className="cinematic-scene__actions">{actions}</footer> : null}
   </main>
 );
 

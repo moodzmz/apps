@@ -45,7 +45,7 @@ const ConcubineVideoScreen = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-40 overflow-hidden bg-black"
+      className="ui-viewport-canvas fixed inset-0 z-40 bg-black"
     >
       {hasVideo ? (
         <video

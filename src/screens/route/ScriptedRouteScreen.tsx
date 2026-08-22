@@ -91,6 +91,19 @@ const ScriptedRouteScreen = ({ route }: ScriptedRouteScreenProps) => {
               />
             )
           }
+          actions={
+            <div className="cinematic-choices">
+              {currentScene.actions
+                .filter((action) => !action.hidden)
+                .map((action) => (
+                  <OrnateChoiceButton
+                    key={action.label}
+                    label={action.label}
+                    onClick={() => handleAction(action)}
+                  />
+                ))}
+            </div>
+          }
         >
           <div className="cinematic-copy">
             {currentScene.overline ? (
@@ -110,17 +123,6 @@ const ScriptedRouteScreen = ({ route }: ScriptedRouteScreenProps) => {
               </blockquote>
             ) : null}
 
-            <div className="cinematic-choices">
-              {currentScene.actions
-                .filter((action) => !action.hidden)
-                .map((action) => (
-                  <OrnateChoiceButton
-                    key={action.label}
-                    label={action.label}
-                    onClick={() => handleAction(action)}
-                  />
-                ))}
-            </div>
           </div>
         </CinematicSceneFrame>
       </motion.div>

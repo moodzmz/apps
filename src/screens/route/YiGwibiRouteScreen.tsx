@@ -141,6 +141,44 @@ const YiGwibiRouteScreen = () => {
                 )}
               </AnimatePresence>
             }
+            actions={
+              <AnimatePresence mode="wait" initial={false}>
+                {!showGhostAftermath ? (
+                  <motion.div
+                    key="ghost-actions"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="cinematic-choices max-w-4xl"
+                  >
+                    <OrnateChoiceButton
+                      label="뒤돌아 도망친다"
+                      onClick={() => handleDeath("ghostRun")}
+                    />
+                    <OrnateChoiceButton
+                      label="누구냐 묻는다"
+                      onClick={() => {
+                        playSound(SOUNDS.click);
+                        setShowGhostAftermath(true);
+                      }}
+                    />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="ghost-aftermath-action"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="cinematic-choices max-w-md"
+                  >
+                    <OrnateChoiceButton
+                      label="발길을 서두른다"
+                      onClick={() => advanceTo("bear")}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            }
           >
             <div className="cinematic-copy">
               <AnimatePresence mode="wait" initial={false}>
@@ -159,19 +197,6 @@ const YiGwibiRouteScreen = () => {
                     <p className="type-section-title cinematic-quote mt-3 break-keep">
                       “억울하다…… 억울하다……”
                     </p>
-                    <div className="cinematic-choices max-w-4xl">
-                      <OrnateChoiceButton
-                        label="뒤돌아 도망친다"
-                        onClick={() => handleDeath("ghostRun")}
-                      />
-                      <OrnateChoiceButton
-                        label="누구냐 묻는다"
-                        onClick={() => {
-                          playSound(SOUNDS.click);
-                          setShowGhostAftermath(true);
-                        }}
-                      />
-                    </div>
                   </motion.div>
                 ) : (
                   <motion.div
@@ -188,12 +213,6 @@ const YiGwibiRouteScreen = () => {
                     <p className="type-body cinematic-narrative mt-3 break-keep whitespace-pre-line">
                       혼백은 희미하게 미소 짓더니 천천히 사라졌다.{"\n"}그녀가 서 있던 자리에는 고기만두 하나가 놓여 있었다.{"\n"}당신은 그것을 품에 넣고 다시 길을 재촉했다.
                     </p>
-                    <div className="cinematic-choices max-w-md">
-                      <OrnateChoiceButton
-                        label="발길을 서두른다"
-                        onClick={() => advanceTo("bear")}
-                      />
-                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -205,12 +224,7 @@ const YiGwibiRouteScreen = () => {
           <CinematicSceneFrame
             chapter="第二幕 · 산중의 짐승"
             background={<img src={bearImg} alt="산길을 막아선 거대한 곰" />}
-          >
-            <div className="cinematic-copy">
-              <h1 className="type-page-title cinematic-quote mb-3">곰</h1>
-              <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
-                선은사의 처마가 나무 사이로 어렴풋이 보이기 시작했다.{"\n"}그때였다. 숲에서 거대한 곰 한 마리가 뛰쳐나왔다.
-              </p>
+            actions={
               <div className="cinematic-choices max-w-4xl">
                 <OrnateChoiceButton
                   label="뒤돌아 도망친다"
@@ -221,6 +235,13 @@ const YiGwibiRouteScreen = () => {
                   onClick={() => advanceTo("temple")}
                 />
               </div>
+            }
+          >
+            <div className="cinematic-copy">
+              <h1 className="type-page-title cinematic-quote mb-3">곰</h1>
+              <p className="type-body cinematic-narrative break-keep whitespace-pre-line">
+                선은사의 처마가 나무 사이로 어렴풋이 보이기 시작했다.{"\n"}그때였다. 숲에서 거대한 곰 한 마리가 뛰쳐나왔다.
+              </p>
             </div>
           </CinematicSceneFrame>
         ) : null}
@@ -248,6 +269,18 @@ const YiGwibiRouteScreen = () => {
                 />
               </>
             }
+            actions={
+              <div className="cinematic-choices max-w-4xl">
+                <OrnateChoiceButton
+                  label="황제의 서신을 내민다"
+                  onClick={() => advanceTo("letter")}
+                />
+                <OrnateChoiceButton
+                  label="빈손으로 되돌아간다"
+                  onClick={() => handleDeath("templeReturn")}
+                />
+              </div>
+            }
           >
             <div className="cinematic-copy">
               <h1 className="type-page-title cinematic-quote mb-3">선은사 불당</h1>
@@ -260,22 +293,12 @@ const YiGwibiRouteScreen = () => {
               <p className="type-lead cinematic-quote mt-2 break-keep whitespace-pre-line">
                 “아직 기도가 끝나지 않았으니,{"\n"}본궁은 폐하를 모실 수 없다고 전하라.”
               </p>
-              <div className="cinematic-choices max-w-4xl">
-                <OrnateChoiceButton
-                  label="황제의 서신을 내민다"
-                  onClick={() => advanceTo("letter")}
-                />
-                <OrnateChoiceButton
-                  label="빈손으로 되돌아간다"
-                  onClick={() => handleDeath("templeReturn")}
-                />
-              </div>
             </div>
           </CinematicSceneFrame>
         ) : null}
 
         {step === "letter" ? (
-          <main className="relative isolate h-[100svh] overflow-hidden bg-black">
+          <main className="ui-viewport-canvas relative isolate overflow-hidden bg-black">
             <div className="absolute inset-0 -z-20">
               <img
                 src={emperorLetterImg}
@@ -290,7 +313,7 @@ const YiGwibiRouteScreen = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.62 }}
-              className="mx-auto flex h-[100svh] w-full max-w-3xl flex-col px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7"
+              className="mx-auto flex h-full w-full max-w-3xl flex-col px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-6 sm:pt-7"
             >
               <header className="shrink-0 border-b border-primary/20 pb-4 text-center">
                 <p className="type-hanzi-eyebrow text-primary/55">第四幕 · 御書</p>
